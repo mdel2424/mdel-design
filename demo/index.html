@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060405">
+  <meta name="description" content="Compare estimated daylight hours in Oslo, London and Lisbon throughout the year.">
+  <title>Daylight Table</title>
+  <link rel="icon" href="assets/daylight.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../mdel-design/assets/mdel-design.css">
+  <script src="daylight.js" defer></script>
+</head>
+<body class="mdel">
+  <a class="mdel-skip-link" href="#main">Skip to daylight hours</a>
+  <header class="mdel-masthead">
+    <div class="mdel-wrap mdel-masthead-inner">
+      <div>
+        <h1 class="mdel-title">Daylight Table</h1>
+        <p class="mdel-subtitle">Compare daylight in Oslo, London and Lisbon.</p>
+      </div>
+      <fieldset class="mdel-segmented" id="date-control" hidden>
+        <legend>Compare a date</legend>
+        <div class="mdel-segmented-options">
+          <label><input class="mdel-sr-only" type="radio" name="date" value="79"><span>Mar 20</span></label>
+          <label><input class="mdel-sr-only" type="radio" name="date" value="172" checked><span>Jun 21</span></label>
+          <label><input class="mdel-sr-only" type="radio" name="date" value="265"><span>Sep 22</span></label>
+          <label><input class="mdel-sr-only" type="radio" name="date" value="355"><span>Dec 21</span></label>
+        </div>
+      </fieldset>
+    </div>
+  </header>
+
+  <main class="mdel-wrap" id="main" tabindex="-1">
+    <section class="mdel-section" aria-labelledby="hours-title">
+      <div class="mdel-section-head">
+        <h2 class="mdel-heading" id="hours-title">Daylight hours</h2>
+        <p class="mdel-subtitle"><time id="date-label" datetime="06-21">June 21</time> <span class="mdel-separator">/</span> Estimated time between sunrise and sunset.</p>
+      </div>
+      <ul class="mdel-bars" id="daylight-bars" role="list">
+        <li class="mdel-bar-row mdel-series-1" data-lat="59.91">
+          <span class="mdel-bar-label"><span class="mdel-bar-name">Oslo</span><span class="mdel-bar-meta">59.91° N</span></span>
+          <span class="mdel-bar-track" aria-hidden="true"><span class="mdel-bar-fill" style="--mdel-length: 78.47%"></span></span>
+          <span class="mdel-bar-value">18h 50m</span>
+        </li>
+        <li class="mdel-bar-row mdel-series-2" data-lat="51.51">
+          <span class="mdel-bar-label"><span class="mdel-bar-name">London</span><span class="mdel-bar-meta">51.51° N</span></span>
+          <span class="mdel-bar-track" aria-hidden="true"><span class="mdel-bar-fill" style="--mdel-length: 69.38%"></span></span>
+          <span class="mdel-bar-value">16h 39m</span>
+        </li>
+        <li class="mdel-bar-row mdel-series-3" data-lat="38.72">
+          <span class="mdel-bar-label"><span class="mdel-bar-name">Lisbon</span><span class="mdel-bar-meta">38.72° N</span></span>
+          <span class="mdel-bar-track" aria-hidden="true"><span class="mdel-bar-fill" style="--mdel-length: 62.01%"></span></span>
+          <span class="mdel-bar-value">14h 53m</span>
+        </li>
+      </ul>
+      <div class="mdel-bar-axis" aria-hidden="true"><div class="mdel-axis-labels"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div></div>
+      <p class="mdel-sr-only" id="date-announcement" role="status"></p>
+    </section>
+
+    <section class="mdel-section" id="annual" aria-labelledby="annual-title" hidden>
+      <div class="mdel-section-head mdel-section-split">
+        <div>
+          <h2 class="mdel-heading" id="annual-title">Across the year</h2>
+          <p class="mdel-subtitle">Oslo gains the most daylight in summer and loses the most in winter.</p>
+        </div>
+        <ul class="mdel-legend" role="list" aria-label="Chart series">
+          <li class="mdel-series-1"><i aria-hidden="true"></i>Oslo</li>
+          <li class="mdel-series-2"><i aria-hidden="true"></i>London</li>
+          <li class="mdel-series-3"><i aria-hidden="true"></i>Lisbon</li>
+        </ul>
+      </div>
+      <div class="mdel-chart">
+        <div class="mdel-y-axis mdel-axis-labels" aria-hidden="true"><span>24h</span><span>18h</span><span>12h</span><span>6h</span><span>0h</span></div>
+        <div class="mdel-plot">
+          <svg viewBox="0 0 365 24" preserveAspectRatio="none" role="img" aria-labelledby="curve-title curve-description">
+            <title id="curve-title">Daily daylight from January to January</title>
+            <desc id="curve-description">The three lines reach their peak in June and their minimum in December. Oslo varies from about 6 to 19 hours, London from 8 to 17, and Lisbon from 9 to 15.</desc>
+            <g class="mdel-gridlines">
+              <path d="M0 6h365M0 18h365M90 0v24M181 0v24M273 0v24"/>
+              <path class="mdel-midline" d="M0 12h365"/>
+            </g>
+            <path class="mdel-marker-line" id="date-line" d="M171 0v24"/>
+            <g class="mdel-curves" id="curves"></g>
+          </svg>
+        </div>
+        <div class="mdel-x-axis mdel-axis-labels" aria-hidden="true"><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span><span>Jan</span></div>
+      </div>
+    </section>
+    <noscript><p class="mdel-script-note">June 21 is shown. Enable JavaScript to compare other dates and see the annual chart.</p></noscript>
+  </main>
+
+  <footer class="mdel-footer">
+    <div class="mdel-wrap mdel-footer-inner">
+      <p>Typical non-leap year. Actual sunrise and sunset depend on the local horizon and atmosphere.</p>
+      <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">Calculation method <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060405">
+  <title>Workshop hours — MD Design examples</title>
+  <link rel="stylesheet" href="../assets/mdel-design.css">
+</head>
+<body class="mdel">
+  <a class="mdel-skip-link" href="#main">Skip to examples</a>
+  <header class="mdel-masthead">
+    <div class="mdel-wrap mdel-masthead-inner">
+      <div>
+        <h1 class="mdel-title">Workshop hours</h1>
+        <p class="mdel-subtitle">Illustrative data for three activities over four weeks.</p>
+      </div>
+    </div>
+  </header>
+  <main class="mdel-wrap" id="main" tabindex="-1">
+    <section class="mdel-section" aria-labelledby="comparison-title">
+      <div class="mdel-section-head">
+        <h2 class="mdel-heading" id="comparison-title">Week 4 comparison</h2>
+        <p class="mdel-subtitle">Time at each workbench, in hours.</p>
+      </div>
+      <ul class="mdel-bars" role="list">
+        <li class="mdel-bar-row mdel-series-1">
+          <span class="mdel-bar-label"><span class="mdel-bar-name">Cutting</span></span>
+          <span class="mdel-bar-track" aria-hidden="true"><span class="mdel-bar-fill" style="--mdel-length: 66.6667%"></span></span>
+          <span class="mdel-bar-value">8h</span>
+        </li>
+        <li class="mdel-bar-row mdel-series-2">
+          <span class="mdel-bar-label"><span class="mdel-bar-name">Assembly</span></span>
+          <span class="mdel-bar-track" aria-hidden="true"><span class="mdel-bar-fill" style="--mdel-length: 58.3333%"></span></span>
+          <span class="mdel-bar-value">7h</span>
+        </li>
+        <li class="mdel-bar-row mdel-series-3">
+          <span class="mdel-bar-label"><span class="mdel-bar-name">Finishing</span></span>
+          <span class="mdel-bar-track" aria-hidden="true"><span class="mdel-bar-fill" style="--mdel-length: 41.6667%"></span></span>
+          <span class="mdel-bar-value">5h</span>
+        </li>
+      </ul>
+      <div class="mdel-bar-axis" aria-hidden="true">
+        <div class="mdel-axis-labels"><span>0h</span><span>3h</span><span>6h</span><span>9h</span><span>12h</span></div>
+      </div>
+    </section>
+    <section class="mdel-section" aria-labelledby="trend-title">
+      <div class="mdel-section-head mdel-section-split">
+        <div>
+          <h2 class="mdel-heading" id="trend-title">Four-week trend</h2>
+          <p class="mdel-subtitle">Assembly rose each week. Exact hours are in the table below.</p>
+        </div>
+        <ul class="mdel-legend" role="list" aria-label="Chart series">
+          <li class="mdel-series-1"><i aria-hidden="true"></i>Cutting</li>
+          <li class="mdel-series-2"><i aria-hidden="true"></i>Assembly</li>
+          <li class="mdel-series-3"><i aria-hidden="true"></i>Finishing</li>
+        </ul>
+      </div>
+      <div class="mdel-chart">
+        <div class="mdel-y-axis mdel-axis-labels" aria-hidden="true"><span>12h</span><span>9h</span><span>6h</span><span>3h</span><span>0h</span></div>
+        <div class="mdel-plot">
+          <svg viewBox="0 0 3 12" preserveAspectRatio="none" role="img" aria-labelledby="workshop-chart-title workshop-chart-desc">
+            <title id="workshop-chart-title">Hours by activity, weeks 1 to 4</title>
+            <desc id="workshop-chart-desc">Assembly rises from 4 to 7 hours. Cutting and finishing vary, but all three reach their highest totals in week 4. The table below lists each value.</desc>
+            <g class="mdel-gridlines">
+              <path d="M0 3H3M0 9H3M1 0V12M2 0V12"/>
+              <path class="mdel-midline" d="M0 6H3"/>
+            </g>
+            <g class="mdel-curves">
+              <path class="mdel-series-1" d="M0 6L1 5L2 7L3 4"/>
+              <path class="mdel-series-2" d="M0 8L1 7L2 6L3 5"/>
+              <path class="mdel-series-3" d="M0 10L1 8L2 9L3 7"/>
+            </g>
+          </svg>
+        </div>
+        <div class="mdel-x-axis mdel-axis-labels" aria-hidden="true"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div>
+      </div>
+    </section>
+    <section class="mdel-section" aria-labelledby="table-title">
+      <div class="mdel-section-head">
+        <h2 class="mdel-heading" id="table-title">Weekly log</h2>
+      </div>
+      <div class="mdel-table-wrap" tabindex="0" role="region" aria-labelledby="table-title">
+        <table class="mdel-table">
+          <caption>Hours per activity in each week</caption>
+          <thead>
+            <tr>
+              <th scope="col">Activity</th>
+              <th scope="col" class="mdel-num">Week 1</th>
+              <th scope="col" class="mdel-num">Week 2</th>
+              <th scope="col" class="mdel-num">Week 3</th>
+              <th scope="col" class="mdel-num">Week 4</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Cutting</th><td class="mdel-num">6</td><td class="mdel-num">7</td><td class="mdel-num">5</td><td class="mdel-num">8</td></tr>
+            <tr><th scope="row">Assembly</th><td class="mdel-num">4</td><td class="mdel-num">5</td><td class="mdel-num">6</td><td class="mdel-num">7</td></tr>
+            <tr><th scope="row">Finishing</th><td class="mdel-num">2</td><td class="mdel-num">4</td><td class="mdel-num">3</td><td class="mdel-num">5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="mdel-section" aria-labelledby="steps-title">
+      <div class="mdel-section-head">
+        <h2 class="mdel-heading" id="steps-title">Workshop sequence</h2>
+        <p class="mdel-subtitle">In this example, cutting is complete and assembly is under way.</p>
+      </div>
+      <div class="mdel-route" aria-hidden="true">
+        <svg viewBox="0 0 600 40" focusable="false">
+          <line class="mdel-route-done" x1="32" y1="20" x2="300" y2="20"/>
+          <line class="mdel-route-active" x1="300" y1="20" x2="568" y2="20"/>
+          <rect class="mdel-route-node-done" x="26" y="14" width="12" height="12"/>
+          <rect class="mdel-route-node-active" x="294" y="14" width="12" height="12"/>
+          <rect class="mdel-route-node" x="562" y="14" width="12" height="12"/>
+        </svg>
+      </div>
+      <ol class="mdel-steps" role="list">
+        <li class="mdel-step">
+          <div class="mdel-step-head"><span class="mdel-step-index" aria-hidden="true">01</span><span class="mdel-step-state">Complete</span></div>
+          <span class="mdel-step-title">Cutting</span>
+        </li>
+        <li class="mdel-step" aria-current="step">
+          <div class="mdel-step-head"><span class="mdel-step-index" aria-hidden="true">02</span><span class="mdel-step-state">In progress</span></div>
+          <span class="mdel-step-title">Assembly</span>
+        </li>
+        <li class="mdel-step">
+          <div class="mdel-step-head"><span class="mdel-step-index" aria-hidden="true">03</span><span class="mdel-step-state">Next</span></div>
+          <span class="mdel-step-title">Finishing</span>
+        </li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
