@@ -1,28 +1,25 @@
 ---
 name: mdel-design
-description: Design, build, or review websites in a compact dark style. Use when asked for MD Design or its near-black palette, warm white condensed titles, restrained signal colors, and readable SVG charts and HTML tables. Works for dashboards, reference pages, documentation, and ordinary sites with or without data.
+description: Design, build, or review clean, modern, minimalist websites with sharp technical character. Use when asked for MD Design or a monochrome Geist-inspired system with tight sans typography, crisp monospace metadata, 1px hairline grids, inverted monochrome controls, and accessible HTML tables and SVG charts. Works for landing pages, portfolios, documentation, tools, and dashboards.
 ---
 
 # MD Design
 
-Make the useful page first. Use a compact masthead, quiet black space, readable white type, squared controls, and a few lines that define the layout. Real content leads; there is no required hero, dashboard, or illustration. Keep the host project's stack and preserve its working interactions.
+Build useful, high-signal pages first. Rely on pure neutral monochrome, visible 1px structural rules, tight geometric sans headings, and crisp monospace metadata. Real content leads; there is no required hero banner, illustration, or dashboard. Keep the host project's stack and preserve its working interactions.
 
-## Apply the system
+## Core principles
 
-1. Name the visitor's task and put it near the top. Use shared left and right edges and content-height sections. Prefer a row, chart, table, photo, or paragraph over a box that adds no meaning.
-2. Read [tokens and layout](references/tokens-and-layout.md). Copy [`assets/`](assets/) intact if using the starter CSS, load `assets/mdel-design.css`, and opt in with `class="mdel"` on the page or container. The local fonts and texture work without a CDN. For an existing system, adopt just the relevant tokens and component styles.
-3. Keep titles **warm white** (`#f4e8dc`). Use League Gothic 400 for page titles, Barlow Condensed 700 for section titles, Share Tech Mono 400 for data and compact labels, and system sans for reading. No serif, script, or monospace paragraphs by default.
-4. Use near-black `#060405` for the page and `#10090a` for recessed plots. Amber `#f08724` marks links, selected controls, and a primary data series. Mint `#5ee39b` and blue `#4c96ff` distinguish additional series. Keep color meaningful, with visible labels or patterns as a second cue.
-5. Keep focus, copy, and input labels crisp. If useful, add static grain inside a bar or a plot, and a faint edge softness on a few bright strokes. No page-wide filter, decorative telemetry, glass panels, perpetual motion, or sliding selection indicator. Always keep the underlying marks readable without the finish.
+1. **Pure monochrome chrome, zero arbitrary palettes.** Anchor the entire interface in an achromatic neutral scale: true black `#000000` canvas with `#ededed` ink in dark mode (default), or `#ffffff` canvas with `#171717` ink in light mode (`data-theme="light"` or `data-theme="auto"`). Never introduce decorative brand palettes—no muted greens, browns, beiges, earthy grays, or purple gradients. Mark primary actions and selected controls with high-contrast monochrome inversion (`--mdel-accent-bg` / `--mdel-accent-ink`), not arbitrary paint.
+2. **Functional color only when earned.** Reserve `--mdel-blue`, `--mdel-green`, `--mdel-amber`, and `--mdel-red` strictly for genuine semantic meaning: live status dots, diffs/deltas, validation states, or distinguishing a second data series. Pair every color cue with text, a sign, or a stroke pattern.
+3. **Geist Sans + Geist Mono—no serifs.** Use local `Geist` for headings and reading text (sentence case, tight negative tracking on display and section titles, weight `600`/`500` hierarchy). Use local `Geist Mono` with tabular numerals for navigation, section indices/eyebrows, key-value specs, buttons, badges, code, terminal output, and data. **Never use serif, script, or condensed all-caps display fonts.**
+4. **Structure creates character.** Use sharp `0px` corners by default (`--mdel-radius: 0px`), flat matte surfaces, exposed 1px hairline grids (`.mdel-grid`, `.mdel-frame`), specification rows (`.mdel-specs`), and honest technical metadata (indices, versions, timestamps, keyboard shortcuts). Avoid rounded bento cards, drop shadows, glass panels, CRT grain, text glow, fake macOS window dots on code blocks, stock illustrations, or perpetual motion.
+5. **Load local assets cleanly.** Read [tokens and layout](references/tokens-and-layout.md). Copy [`assets/`](assets/) intact when using the starter CSS, load `assets/mdel-design.css`, and opt in with `class="mdel"` on `<body>` or a container. Both variable fonts are bundled locally with zero CDN requests. For an existing codebase, adopt the tokens, type rules, and relevant primitives directly.
 
-## Build the visuals you need
+## Build the page you need
 
-Use [data visuals and tables](references/data-visuals.md) for choosing a representation, scaling data, drawing inline SVG paths and marks, and building native tables. [`examples/visuals.html`](examples/visuals.html) is a runnable specimen of comparison bars, three line series, a native table, and a route diagram with a text equivalent. Its data is explicitly illustrative; replace it with the project's own data.
-
-- Compare amounts with a zero-baseline bar, trends with lines, and exact lookups with a native table. Show units, dates, and sources or methodology where they affect interpretation.
-- Keep axis text in HTML when an SVG stretches. Use a fixed-aspect viewBox for glyphs and diagrams. For a meaningful SVG, supply a title, description, and access to important underlying values.
-- Use native controls with visible focus. Keep primary data available without JavaScript, and announce genuine keyboard or touch-driven changes without moving focus.
+- **General websites, docs, and tools:** Start with a compact `.mdel-nav` and `.mdel-masthead`, align every band to `.mdel-wrap` (add `.mdel-frame` for exposed outer rails), and compose sections with `.mdel-grid`, `.mdel-specs`, `.mdel-prose`, `.mdel-terminal`, `.mdel-btn`, and `.mdel-form`. See [`examples/site.html`](examples/site.html) for a complete runnable page specimen with dark and light themes.
+- **Data visuals and tables:** Follow [data visuals and tables](references/data-visuals.md) for horizontal bars, inline SVG plots, native HTML tables, metric strips, and step sequences. See [`examples/visuals.html`](examples/visuals.html) for copy-ready markup. Compare amounts with zero-baseline bars, trends with lines, and exact lookups with native tables. Keep axis labels in HTML, use native controls with visible focus, and keep primary data readable without JavaScript.
 
 ## Finish in a browser
 
-Follow [accessibility and QA](references/accessibility-and-qa.md). Check narrow, tablet, and desktop widths; 200% text; keyboard and touch; contrast; and a no-script or static state. When a chart and a table show the same numbers, verify they agree. Report what was checked rather than assuming a screenshot proves behavior.
+Follow [accessibility and QA](references/accessibility-and-qa.md). Check desktop, tablet, and phone widths; both dark and light modes (if exposed); 200% text; keyboard and touch targets; contrast; and no-script state. Verify that charts and tables show identical numbers and that local fonts load without errors. Report what was actually checked.

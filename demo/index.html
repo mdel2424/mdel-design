@@ -3,20 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#060405">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="Compare estimated daylight hours in Oslo, London and Lisbon throughout the year.">
-  <title>Daylight Table</title>
+  <title>Daylight Table — MD Design</title>
   <link rel="icon" href="assets/daylight.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../mdel-design/assets/mdel-design.css">
   <script src="daylight.js" defer></script>
 </head>
 <body class="mdel">
   <a class="mdel-skip-link" href="#main">Skip to daylight hours</a>
+
+  <header class="mdel-nav">
+    <div class="mdel-wrap mdel-frame mdel-nav-inner">
+      <a class="mdel-brand" href="./">MDEL / DAYLIGHT</a>
+      <nav aria-label="Examples">
+        <ul class="mdel-nav-links">
+          <li><a href="./" aria-current="page">Daylight Demo</a></li>
+          <li><a href="../mdel-design/examples/site.html">Site Specimen</a></li>
+          <li><a href="../mdel-design/examples/visuals.html">Visuals</a></li>
+          <li><button class="mdel-btn" type="button" id="theme-toggle" hidden>Light mode</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
   <header class="mdel-masthead">
-    <div class="mdel-wrap mdel-masthead-inner">
+    <div class="mdel-wrap mdel-frame mdel-masthead-inner">
       <div>
+        <p class="mdel-eyebrow">Solar Ephemeris / 59.91°N — 38.72°N</p>
         <h1 class="mdel-title">Daylight Table</h1>
-        <p class="mdel-subtitle">Compare daylight in Oslo, London and Lisbon.</p>
+        <p class="mdel-subtitle">Compare daylight in Oslo, London, and Lisbon across a non-leap year.</p>
       </div>
       <fieldset class="mdel-segmented" id="date-control" hidden>
         <legend>Compare a date</legend>
@@ -30,9 +46,10 @@
     </div>
   </header>
 
-  <main class="mdel-wrap" id="main" tabindex="-1">
+  <main class="mdel-wrap mdel-frame" id="main" tabindex="-1">
     <section class="mdel-section" aria-labelledby="hours-title">
       <div class="mdel-section-head">
+        <p class="mdel-eyebrow">01 / Daily Comparison</p>
         <h2 class="mdel-heading" id="hours-title">Daylight hours</h2>
         <p class="mdel-subtitle"><time id="date-label" datetime="06-21">June 21</time> <span class="mdel-separator">/</span> Estimated time between sunrise and sunset.</p>
       </div>
@@ -60,6 +77,7 @@
     <section class="mdel-section" id="annual" aria-labelledby="annual-title" hidden>
       <div class="mdel-section-head mdel-section-split">
         <div>
+          <p class="mdel-eyebrow">02 / Seasonal Curve</p>
           <h2 class="mdel-heading" id="annual-title">Across the year</h2>
           <p class="mdel-subtitle">Oslo gains the most daylight in summer and loses the most in winter.</p>
         </div>
@@ -90,7 +108,7 @@
   </main>
 
   <footer class="mdel-footer">
-    <div class="mdel-wrap mdel-footer-inner">
+    <div class="mdel-wrap mdel-frame mdel-footer-inner">
       <p>Typical non-leap year. Actual sunrise and sunset depend on the local horizon and atmosphere.</p>
       <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">Calculation method <span aria-hidden="true">↗</span></a>
     </div>
