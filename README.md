@@ -1,17 +1,17 @@
 # MD Design
 
-A portable, zero-CDN web design skill for clean, modern, minimalist websites with sharp technical character. Anchored in pure neutral monochrome (dark default and light mode), bundled open-source **Geist** and **Geist Mono** variable fonts, exposed 1px hairline grids, inverted high-contrast controls, and accessible HTML tables and inline SVG charts.
+A portable monochrome web design skill built with local Geist fonts, 1px hairline grids, light and dark themes, and accessible HTML/SVG components.
+
+![MD Design site preview](previews/site-dark.webp)
 
 ## Install
 
-Copy [`mdel-design/`](mdel-design/) into your project's `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex, Pi, or Antigravity). Ask your agent to “Use MD Design.” In other harnesses, have it read [`mdel-design/SKILL.md`](mdel-design/SKILL.md).
+Copy [`mdel-design/`](mdel-design/) into `.claude/skills/`, `.codex/skills/`, `.agents/skills/`, or `~/.pi/agent/skills/`, then ask your agent to use `mdel-design`.
 
-## Previews & Examples
+## Examples
 
-![MD Design desktop preview showing the Daylight Table in pure monochrome with Geist typography and 1px hairline structure](previews/desktop.webp)
+- [Site specimen](mdel-design/examples/site.html) ([dark](previews/site-dark.webp) · [light](previews/site-light.webp))
+- [Daylight Table](demo/index.html) ([desktop](previews/desktop.webp) · [mobile](previews/mobile.webp))
+- [Data visuals](mdel-design/examples/visuals.html)
 
-- [Site specimen](mdel-design/examples/site.html) — general-purpose website layout (sticky nav, 1px structural grids, terminal block, spec rows, prose, forms, and dark/light theme switcher). [Dark preview](previews/site-dark.webp) · [Light preview](previews/site-light.webp)
-- [Daylight Table](demo/index.html) — interactive solar ephemeris demo with dark/light toggle. [Mobile preview](previews/mobile.webp)
-- [Workshop hours](mdel-design/examples/visuals.html) — copy-ready metrics, comparison bars, inline SVG curves, native tables, and step sequences.
-
-Open any HTML file directly, or run `python3 -m http.server 8000` from this directory. No build step and zero third-party asset requests. The SIL OFL license for Geist and Geist Mono is included in [`mdel-design/assets/fonts/`](mdel-design/assets/fonts/).
+Open any HTML file directly or run `python3 -m http.server 8000`. No build step or external assets required.
