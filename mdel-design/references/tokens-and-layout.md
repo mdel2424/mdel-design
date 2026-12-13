@@ -11,14 +11,14 @@ All interface chrome uses a pure neutral achromatic scale—no brown, beige, gre
 | Page canvas | `--mdel-bg` | `#000000` | `#ffffff` |
 | Recessed surface, plots, code, table head | `--mdel-surface` | `#0a0a0a` | `#fafafa` |
 | Subtle hover / elevated surface | `--mdel-surface-2` | `#141414` | `#f2f2f2` |
-| Primary text | `--mdel-ink` | `#ededed` | `#171717` |
+| Primary text | `--mdel-ink` | `#f2f2f2` | `#141414` |
 | Headings & high emphasis | `--mdel-ink-strong` | `#ffffff` | `#000000` |
-| Subtitles, metadata, axes | `--mdel-muted` | `#a1a1a1` | `#595959` |
-| Structural hairline | `--mdel-rule` | `#242424` | `#e5e5e5` |
-| Plot / table / card frame | `--mdel-edge` | `#383838` | `#d4d4d4` |
-| Interactive control border | `--mdel-control-edge` | `#5c5c5c` | `#8f8f8f` |
-| Hover control border | `--mdel-control-edge-hover` | `#a1a1a1` | `#171717` |
-| Inverted primary / active fill | `--mdel-accent-bg` | `#ededed` | `#171717` |
+| Subtitles, metadata, axes | `--mdel-muted` | `#b5b5b5` | `#4a4a4a` |
+| Structural hairline | `--mdel-rule` | `#262626` | `#e5e5e5` |
+| Plot / table / card frame | `--mdel-edge` | `#3c3c3c` | `#d4d4d4` |
+| Interactive control border | `--mdel-control-edge` | `#636363` | `#8a8a8a` |
+| Hover control border | `--mdel-control-edge-hover` | `#b5b5b5` | `#141414` |
+| Inverted primary / active fill | `--mdel-accent-bg` | `#f2f2f2` | `#141414` |
 | Inverted primary / active text | `--mdel-accent-ink` | `#000000` | `#ffffff` |
 
 ### Functional semantic tokens (earned use only)
@@ -40,12 +40,12 @@ No serif, script, or condensed all-caps display fonts.
 
 | Role | Class / token | Treatment |
 | --- | --- | --- |
-| Page title | `.mdel-title` | `Geist` 600, sentence case, `clamp(2rem, 4.2vw, 3rem) / 1.08`, tracking `-0.04em` |
-| Section heading | `.mdel-heading` | `Geist` 600, sentence case, `clamp(1.25rem, 2.2vw, 1.5rem) / 1.25`, tracking `-0.025em` |
-| Subheading / cell title | `.mdel-subheading` | `Geist` 500, `1rem / 1.35`, tracking `-0.015em` |
-| Eyebrow / section index | `.mdel-eyebrow` | `Geist Mono` 400, uppercase, `0.75rem / 1.2`, tracking `0.06em`, muted |
-| Body & reading copy | `--mdel-sans` | `Geist` 400, `0.9375rem / 1.6`; constrain long prose with `.mdel-prose` (`65ch`) |
-| Technical UI, code & data | `--mdel-mono` | `Geist Mono` 400/500 with `tabular-nums` for nav, buttons, specs, tables, badges, and values |
+| Page title | `.mdel-title` | `Geist` 600, sentence case, `clamp(2rem, 4.2vw, 3rem) / 1.1`, tracking `-0.03em` |
+| Section heading | `.mdel-heading` | `Geist` 600, sentence case, `clamp(1.25rem, 2.2vw, 1.5rem) / 1.25`, tracking `-0.02em` |
+| Subheading / cell title | `.mdel-subheading` | `Geist` 550, `1.0625rem / 1.35`, tracking `-0.01em` |
+| Eyebrow / section index | `.mdel-eyebrow` | `Geist Mono` 450, uppercase, `0.8125rem / 1.3`, tracking `0.055em`, muted |
+| Body & reading copy | `--mdel-sans` | `Geist` 430, `1rem / 1.65`, tracking `0.005em`; constrain long prose with `.mdel-prose` (`65ch`) |
+| Technical UI, code & data | `--mdel-mono` | `Geist Mono` 450/500 with `tabular-nums` for nav, buttons, specs, tables, badges, and values |
 
 For unsupported scripts, fall back to the clean system sans/mono stack; never fake synthetic styles or clip wrapping titles.
 
