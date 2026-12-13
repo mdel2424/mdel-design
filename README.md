@@ -8,7 +8,9 @@ Copy [`mdel-design/`](mdel-design/) into your project's `.claude/skills/` (Claud
 
 ## Examples
 
-- [Daylight Table](demo/index.html) — interactive demo. [Desktop](previews/desktop.webp) · [Mobile](previews/mobile.webp)
+![Daylight Table desktop screenshot showing colored comparison bars and a seasonal line chart on a dark background](previews/desktop.webp)
+
+- [Daylight Table](demo/index.html) — interactive demo. [Mobile preview](previews/mobile.webp)
 - [Workshop hours](mdel-design/examples/visuals.html) — copy-ready bars, inline SVG, tables, and steps.
 
 Open either HTML file directly, or run `python3 -m http.server 8000` from this directory. No build or third-party asset requests. Font licenses are included in [`mdel-design/assets/fonts/`](mdel-design/assets/fonts/).
