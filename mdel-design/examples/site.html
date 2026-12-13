@@ -21,7 +21,6 @@
           <li><a href="#specs">Specs</a></li>
           <li><a href="visuals.html">Visuals</a></li>
           <li><a href="../../demo/index.html">Daylight Demo</a></li>
-          <li><button class="mdel-btn" type="button" id="theme-toggle" hidden>Light mode</button></li>
         </ul>
       </nav>
     </div>
@@ -36,10 +35,10 @@
         <div class="mdel-actions">
           <a class="mdel-btn mdel-btn-primary" href="#install">Install skill</a>
           <a class="mdel-btn" href="visuals.html">Data visuals</a>
-          <span class="mdel-status"><span class="mdel-dot mdel-dot-ok" aria-hidden="true"></span>Dark &amp; light ready</span>
+          <span class="mdel-status"><span class="mdel-dot mdel-dot-ok" aria-hidden="true"></span>Zero build step</span>
         </div>
       </div>
-      <div class="mdel-badge">Shortcut <kbd class="mdel-kbd">T</kbd> toggle theme</div>
+      <div class="mdel-badge">SIL OFL 1.1 · 152 kB</div>
     </div>
   </header>
 
@@ -83,7 +82,7 @@
           <span>shell — install &amp; preview</span>
           <span>152 kB total assets</span>
         </div>
-        <pre><code><span class="mdel-prompt">$ </span>cp -r mdel-design/ .agents/skills/mdel-design/
+        <pre><code><span class="mdel-prompt">$ </span>cp -r mdel-design/ ~/.pi/agent/skills/mdel-design/
 <span class="mdel-prompt">$ </span>python3 -m http.server 8000
 Serving HTTP on 0.0.0.0 port 8000 (http://localhost:8000/) ...</code></pre>
       </div>
@@ -138,11 +137,11 @@ Serving HTTP on 0.0.0.0 port 8000 (http://localhost:8000/) ...</code></pre>
               <input class="mdel-input mdel-input-mono" id="project-slug" type="text" value="mdel-web" autocomplete="off">
             </div>
             <div class="mdel-field">
-              <label class="mdel-label" for="project-theme">Default mode</label>
-              <select class="mdel-select" id="project-theme">
-                <option value="dark">Dark (#000000)</option>
-                <option value="light">Light (#ffffff)</option>
-                <option value="auto">Follow system</option>
+              <label class="mdel-label" for="project-target">Target stack</label>
+              <select class="mdel-select" id="project-target">
+                <option value="static">Static HTML + CSS</option>
+                <option value="astro">Astro</option>
+                <option value="next">Next.js</option>
               </select>
             </div>
             <div class="mdel-actions">
@@ -161,35 +160,5 @@ Serving HTTP on 0.0.0.0 port 8000 (http://localhost:8000/) ...</code></pre>
       <a href="../../demo/index.html">Open Daylight Table demo <span aria-hidden="true">→</span></a>
     </div>
   </footer>
-
-  <script>
-    const toggle = document.querySelector('#theme-toggle');
-    const meta = document.querySelector('meta[name="theme-color"]');
-    const select = document.querySelector('#project-theme');
-    function setTheme(mode) {
-      if (mode === 'light') {
-        document.body.dataset.theme = 'light';
-        toggle.textContent = 'Dark mode';
-        meta.content = '#ffffff';
-      } else if (mode === 'auto') {
-        document.body.dataset.theme = 'auto';
-        toggle.textContent = 'Light mode';
-        meta.content = '#000000';
-      } else {
-        document.body.dataset.theme = 'dark';
-        toggle.textContent = 'Light mode';
-        meta.content = '#000000';
-      }
-      if (select && select.value !== mode) select.value = mode;
-    }
-    toggle.addEventListener('click', () => setTheme(document.body.dataset.theme === 'light' ? 'dark' : 'light'));
-    select.addEventListener('change', () => setTheme(select.value));
-    document.addEventListener('keydown', e => {
-      if (e.key.toLowerCase() === 't' && !e.metaKey && !e.ctrlKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
-        setTheme(document.body.dataset.theme === 'light' ? 'dark' : 'light');
-      }
-    });
-    toggle.hidden = false;
-  </script>
 </body>
 </html>

@@ -3,8 +3,6 @@ const dateLabel = document.querySelector('#date-label');
 const dateLine = document.querySelector('#date-line');
 const announcement = document.querySelector('#date-announcement');
 const curves = document.querySelector('#curves');
-const themeToggle = document.querySelector('#theme-toggle');
-const themeMeta = document.querySelector('meta[name="theme-color"]');
 const svgNS = 'http://www.w3.org/2000/svg';
 const radians = Math.PI / 180;
 const cities = Array.from(document.querySelectorAll('#daylight-bars > li'), (row, index) => ({
@@ -55,13 +53,3 @@ renderDate(Number(dates.querySelector(':checked').value));
 dates.addEventListener('change', event => renderDate(Number(event.target.value), true));
 dates.hidden = false;
 document.querySelector('#annual').hidden = false;
-
-if (themeToggle) {
-  const setTheme = light => {
-    document.body.dataset.theme = light ? 'light' : 'dark';
-    themeToggle.textContent = light ? 'Dark mode' : 'Light mode';
-    if (themeMeta) themeMeta.content = light ? '#ffffff' : '#000000';
-  };
-  themeToggle.addEventListener('click', () => setTheme(document.body.dataset.theme !== 'light'));
-  themeToggle.hidden = false;
-}
