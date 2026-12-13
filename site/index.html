@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Kestrel Audio — independent Montreal hardware workshop building compact field recorders and studio utility boxes, anchored by the K-02 Field Recorder.">
+  <title>Kestrel Audio — Compact Field Recorders &amp; Studio Utility Boxes</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23000000'/%3E%3Crect x='2' y='2' width='20' height='20' fill='none' stroke='%23ededed' stroke-width='1.5'/%3E%3Cpath d='M8 6v12M8 12l7-6M10.5 10l5.5 8' fill='none' stroke='%23ededed' stroke-width='1.75' stroke-linecap='square'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/mdel-design.css">
+  <style>
+    .mdel-nav-links a,
+    .mdel .mdel-brand {
+      min-height: 44px;
+    }
+
+    .mdel .mdel-btn,
+    .mdel-badge {
+      max-width: 100%;
+      white-space: normal;
+      line-height: 1.3;
+    }
+
+    .mdel .mdel-btn {
+      padding-block: 10px;
+      text-align: center;
+    }
+
+    .mdel-masthead-inner > div:first-child {
+      flex: 1 1 30rem;
+      min-width: 0;
+    }
+
+    .mdel-section-split > div:first-child {
+      flex: 1 1 24rem;
+      min-width: 0;
+    }
+
+    .kestrel-spot-table tbody th {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+      .kestrel-spec-table tbody th {
+        min-width: 11rem;
+      }
+
+      .kestrel-spec-table td:nth-child(2) {
+        min-width: 14rem;
+      }
+    }
+
+    .mdel-x-axis,
+    .mdel-bar-axis .mdel-axis-labels {
+      gap: 8px;
+    }
+
+    @media (max-width: 420px) {
+      .mdel-x-axis span:nth-child(2),
+      .mdel-x-axis span:nth-child(4),
+      .mdel-bar-axis .mdel-axis-labels span:nth-child(2),
+      .mdel-bar-axis .mdel-axis-labels span:nth-child(4) {
+        display: none;
+      }
+    }
+
+    .kestrel-unit {
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+    }
+
+    .kestrel-unit-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 16px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--mdel-rule);
+      color: var(--mdel-ink);
+      font: 400 0.8125rem/1.3 var(--mdel-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kestrel-unit-meta span:last-child {
+      color: var(--mdel-muted);
+    }
+
+    .kestrel-subblock {
+      margin-top: 28px;
+    }
+
+    .kestrel-note {
+      margin: 14px 0 0;
+      color: var(--mdel-muted);
+      font: 400 0.8125rem/1.5 var(--mdel-mono);
+    }
+
+    .kestrel-form-status {
+      margin-top: 4px;
+      padding: 12px 14px;
+      border: 1px solid var(--mdel-edge);
+      background: var(--mdel-bg);
+      color: var(--mdel-ink);
+      font: 400 0.8125rem/1.5 var(--mdel-mono);
+    }
+
+    .kestrel-form-status .mdel-status {
+      margin-bottom: 6px;
+    }
+
+    .kestrel-form-status p {
+      margin: 0;
+      color: var(--mdel-muted);
+    }
+
+    .kestrel-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 20px;
+    }
+
+    .mdel-terminal pre:focus-visible {
+      outline: 2px solid var(--mdel-ink);
+      outline-offset: -2px;
+    }
+  </style>
+</head>
+<body class="mdel" id="top">
+  <a class="mdel-skip-link" href="#main">Skip to content</a>
+
+  <header class="mdel-nav mdel-nav-sticky">
+    <div class="mdel-wrap mdel-frame mdel-nav-inner">
+      <a class="mdel-brand" href="#top">KESTREL AUDIO <span class="mdel-badge">MTL · REV 2.4</span></a>
+      <nav aria-label="Primary">
+        <ul class="mdel-nav-links">
+          <li><a href="#lineup">Lineup</a></li>
+          <li><a href="#runtime">Runtime</a></li>
+          <li><a href="#response">Response</a></li>
+          <li><a href="#specs">Specs</a></li>
+          <li><a href="#firmware">Firmware</a></li>
+          <li><a href="#inquire">Inquire</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="mdel-masthead" aria-labelledby="page-title">
+    <div class="mdel-wrap mdel-frame mdel-masthead-inner">
+      <div>
+        <p class="mdel-eyebrow">Montreal Hardware Workshop / Flagship · K-02 Field Recorder</p>
+        <h1 class="mdel-title" id="page-title">Compact field recording, built without clutter.</h1>
+        <p class="mdel-subtitle">Kestrel Audio designs and assembles low-noise field recorders and pocket studio utility boxes in Mile End, Montreal. Anchored by the K-02 Field Recorder: dual discrete Class-A preamps, 32-bit float capture, and serviceable 18650 power in machined 6061 aluminum.</p>
+        <div class="mdel-actions">
+          <a class="mdel-btn mdel-btn-primary" href="#inquire">Reserve Batch 04</a>
+          <a class="mdel-btn" href="#specs">Technical specifications</a>
+          <span class="mdel-status"><span class="mdel-dot mdel-dot-ok" aria-hidden="true"></span>Batch 04 — Bench assembly</span>
+        </div>
+      </div>
+      <div class="mdel-badge">45°31′N 73°36′W · 6061-T6</div>
+    </div>
+  </section>
+
+  <main class="mdel-wrap mdel-frame" id="main" tabindex="-1">
+    <section class="mdel-section" id="lineup" aria-labelledby="lineup-title">
+      <div class="mdel-section-head mdel-section-split">
+        <div>
+          <p class="mdel-eyebrow">01 / Hardware Lineup</p>
+          <h2 class="mdel-heading" id="lineup-title">Three instruments, one battery architecture</h2>
+          <p class="mdel-subtitle">Every unit is milled from solid 6061-T6 billet, uses locking metal switches, and runs on two user-replaceable 18650 Li-ion cells.</p>
+        </div>
+        <span class="mdel-badge">3 active models · CAD pricing</span>
+      </div>
+
+      <ul class="mdel-grid mdel-grid-3" role="list">
+        <li class="mdel-cell kestrel-unit">
+          <span class="mdel-cell-index">01 / FLAGSHIP RECORDER</span>
+          <h3 class="mdel-subheading">K-02 Field Recorder</h3>
+          <p>Dual-channel 32-bit float / 192 kHz portable recorder with discrete Class-A mic preamps (−129 dBu EIN), switchable +48 V phantom power, internal 0.2 ppm TCXO timecode, and dual-slot redundant SDXC capture.</p>
+          <div class="kestrel-unit-meta">
+            <span>$780 CAD</span>
+            <span>295 g · 14.5 h</span>
+          </div>
+        </li>
+        <li class="mdel-cell kestrel-unit">
+          <span class="mdel-cell-index">02 / FIELD PREAMP</span>
+          <h3 class="mdel-subheading">P-04 Phantom Preamp</h3>
+          <p>Two-channel discrete microphone preamplifier and balanced line driver for camera rigs and modular kits. Stepped 3 dB gain detents from +12 to +66 dB, −130 dBu EIN, and an analog 80 Hz high-pass toggle.</p>
+          <div class="kestrel-unit-meta">
+            <span>$420 CAD</span>
+            <span>240 g · 18.0 h</span>
+          </div>
+        </li>
+        <li class="mdel-cell kestrel-unit">
+          <span class="mdel-cell-index">03 / STUDIO &amp; BAG UTILITY</span>
+          <h3 class="mdel-subheading">M-01 Monitor Utility</h3>
+          <p>Balanced stereo line monitor, mono / L−R difference checker, and dual high-current headphone amplifier (16–600 Ω). Uses a 24-step resistor-ladder attenuator and built-in 1 kHz / −18 dBFS calibration tone.</p>
+          <div class="kestrel-unit-meta">
+            <span>$360 CAD</span>
+            <span>215 g · 22.5 h</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="kestrel-subblock">
+        <ul class="mdel-metrics" role="list" aria-label="K-02 Field Recorder headline bench figures">
+          <li class="mdel-metric">
+            <span class="mdel-metric-label">K-02 preamp EIN</span>
+            <span class="mdel-metric-value">−129 dBu</span>
+            <span class="mdel-metric-note">150 Ω source, A-weighted</span>
+          </li>
+          <li class="mdel-metric">
+            <span class="mdel-metric-label">K-02 flat passband</span>
+            <span class="mdel-metric-value">±0.25 dB</span>
+            <span class="mdel-metric-note">20 Hz–40 kHz at 192 kHz</span>
+          </li>
+          <li class="mdel-metric">
+            <span class="mdel-metric-label">K-02 bench runtime</span>
+            <span class="mdel-metric-value">14.5 h</span>
+            <span class="mdel-metric-note">48 kHz / 24-bit, +48 V off</span>
+          </li>
+          <li class="mdel-metric">
+            <span class="mdel-metric-label">K-02 dry mass</span>
+            <span class="mdel-metric-value">295 g</span>
+            <span class="mdel-metric-note">Machined 6061-T6, ex. cells</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="mdel-section" id="runtime" aria-labelledby="runtime-title">
+      <div class="mdel-section-head mdel-section-split">
+        <div>
+          <p class="mdel-eyebrow">02 / Measured Battery Runtime</p>
+          <h2 class="mdel-heading" id="runtime-title">Continuous discharge across the lineup</h2>
+          <p class="mdel-subtitle">Hours of continuous operation on two matched 3500 mAh 18650 Li-ion cells at 21 °C ambient until 3.1 V/cell cutoff.</p>
+        </div>
+        <span class="mdel-badge">Scale 0–24 h · Measured</span>
+      </div>
+
+      <ul class="mdel-bars" role="list">
+        <li class="mdel-bar-row mdel-series-1">
+          <span class="mdel-bar-label">
+            <span class="mdel-bar-name">K-02 Recorder</span>
+            <span class="mdel-bar-meta">48 kHz / 24-bit · 2 ch · +48 V off</span>
+          </span>
+          <span class="mdel-bar-track" aria-hidden="true">
+            <span class="mdel-bar-fill" style="--mdel-length: 60.4167%"></span>
+          </span>
+          <span class="mdel-bar-value">14.5 h</span>
+        </li>
+        <li class="mdel-bar-row mdel-series-1">
+          <span class="mdel-bar-label">
+            <span class="mdel-bar-name">P-04 Preamp</span>
+            <span class="mdel-bar-meta">2 ch active · +30 dB · +48 V off</span>
+          </span>
+          <span class="mdel-bar-track" aria-hidden="true">
+            <span class="mdel-bar-fill" style="--mdel-length: 75%"></span>
+          </span>
+          <span class="mdel-bar-value">18.0 h</span>
+        </li>
+        <li class="mdel-bar-row mdel-series-1">
+          <span class="mdel-bar-label">
+            <span class="mdel-bar-name">M-01 Monitor</span>
+            <span class="mdel-bar-meta">300 Ω load · −18 dBFS pink noise</span>
+          </span>
+          <span class="mdel-bar-track" aria-hidden="true">
+            <span class="mdel-bar-fill" style="--mdel-length: 93.75%"></span>
+          </span>
+          <span class="mdel-bar-value">22.5 h</span>
+        </li>
+      </ul>
+      <div class="mdel-bar-axis" aria-hidden="true">
+        <div class="mdel-axis-labels">
+          <span>0h</span>
+          <span>6h</span>
+          <span>12h</span>
+          <span>18h</span>
+          <span>24h</span>
+        </div>
+      </div>
+      <p class="kestrel-note">Source: Kestrel Audio Montreal bench test, Nov 2026 (n = 5 production units per model, median runtime; with +48 V phantom active at 10 mA total load, K-02 measures 10.8 h and P-04 measures 13.6 h).</p>
+    </section>
+
+    <section class="mdel-section" id="response" aria-labelledby="response-title">
+      <div class="mdel-section-head mdel-section-split">
+        <div>
+          <p class="mdel-eyebrow">03 / Frequency Response</p>
+          <h2 class="mdel-heading" id="response-title">K-02 measured sweep (10 Hz – 100 kHz)</h2>
+          <p class="mdel-subtitle">Relative amplitude in dB (re 1 kHz) at +30 dB preamp gain into a 150 Ω balanced source. Exact spot values are tabulated below.</p>
+        </div>
+        <ul class="mdel-legend" role="list" aria-label="Frequency response series">
+          <li class="mdel-series-1"><i aria-hidden="true"></i>192 kHz Flat</li>
+          <li class="mdel-series-2"><i aria-hidden="true"></i>192 kHz + 80 Hz HPF</li>
+          <li class="mdel-series-3"><i aria-hidden="true"></i>48 kHz Flat</li>
+        </ul>
+      </div>
+
+      <div class="mdel-chart">
+        <div class="mdel-y-axis mdel-axis-labels" aria-hidden="true">
+          <span>+6 dB</span>
+          <span>0 dB</span>
+          <span>−6 dB</span>
+          <span>−12 dB</span>
+          <span>−18 dB</span>
+        </div>
+        <div class="mdel-plot">
+          <svg viewBox="0 0 600 240" preserveAspectRatio="none" role="img" aria-labelledby="freq-chart-title freq-chart-desc">
+            <title id="freq-chart-title">K-02 Field Recorder frequency response from 10 Hz to 100 kHz</title>
+            <desc id="freq-chart-desc">Logarithmic frequency response of the K-02 Field Recorder from 10 Hz to 100 kHz across +6 dB to −18 dB. At 192 kHz flat, response stays within +0.00 and −0.25 dB from 20 Hz to 40 kHz and reaches −3.00 dB at 82 kHz. With the 80 Hz first-order high-pass filter engaged, response is −3.01 dB at 80 Hz and −12.30 dB at 20 Hz. At 48 kHz flat, response holds −0.15 dB at 20 kHz before rolling off sharply to −3.00 dB at 21.8 kHz.</desc>
+            <defs>
+              <clipPath id="k02-plot-clip">
+                <rect x="0" y="0" width="600" height="240"/>
+              </clipPath>
+            </defs>
+            <g class="mdel-gridlines">
+              <path d="M0 120H600M0 180H600M150 0V240M300 0V240M450 0V240"/>
+              <path class="mdel-midline" d="M0 60H600"/>
+            </g>
+            <g class="mdel-curves" clip-path="url(#k02-plot-clip)">
+              <path class="mdel-series-3" d="M0.00 64.50L26.41 62.20L45.15 61.20L90.31 60.40L135.46 60.00L195.15 60.00L300.00 60.00L404.85 60.00L450.00 60.30L488.29 60.80L495.15 61.50L498.33 68.00L500.77 90.00L503.69 154.00L505.94 240.00"/>
+              <path class="mdel-series-1" d="M0.00 64.50L26.41 62.20L45.15 61.20L90.31 60.40L135.46 60.00L195.15 60.00L300.00 60.00L404.85 60.00L450.00 60.20L495.15 60.80L540.31 62.50L566.72 69.00L581.26 81.00L587.07 90.00L591.67 112.00L594.57 148.00L596.66 202.00L597.34 240.00"/>
+              <path class="mdel-series-2" d="M1.03 240.00L26.41 206.90L45.15 183.00L71.57 150.90L90.31 129.90L116.72 104.40L135.46 90.10L161.88 76.00L180.62 69.70L209.69 64.20L240.31 61.70L300.00 60.30L404.85 60.00L450.00 60.20L495.15 60.80L540.31 62.50L566.72 69.00L581.26 81.00L587.07 90.00L591.67 112.00L594.57 148.00L596.66 202.00L597.34 240.00"/>
+            </g>
+          </svg>
+        </div>
+        <div class="mdel-x-axis mdel-axis-labels" aria-hidden="true">
+          <span>10 Hz</span>
+          <span>100 Hz</span>
+          <span>1 kHz</span>
+          <span>10 kHz</span>
+          <span>100 kHz</span>
+        </div>
+      </div>
+
+      <div class="kestrel-subblock mdel-table-wrap" tabindex="0" role="region" aria-labelledby="spot-table-caption">
+        <table class="mdel-table kestrel-spot-table">
+          <caption id="spot-table-caption">K-02 spot-frequency bench readings (dB re 1 kHz, +30 dB gain, 150 Ω source — N/A above 24 kHz Nyquist at 48 kHz)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Mode</th>
+              <th scope="col" class="mdel-num">20 Hz (dB)</th>
+              <th scope="col" class="mdel-num">80 Hz (dB)</th>
+              <th scope="col" class="mdel-num">1 kHz (dB)</th>
+              <th scope="col" class="mdel-num">20 kHz (dB)</th>
+              <th scope="col" class="mdel-num">40 kHz (dB)</th>
+              <th scope="col" class="mdel-num">82 kHz (dB)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">192 kHz Flat</th>
+              <td class="mdel-num">−0.12</td>
+              <td class="mdel-num">0.00</td>
+              <td class="mdel-num">0.00</td>
+              <td class="mdel-num">−0.08</td>
+              <td class="mdel-num">−0.25</td>
+              <td class="mdel-num">−3.00</td>
+            </tr>
+            <tr>
+              <th scope="row">192 kHz + 80 Hz HPF</th>
+              <td class="mdel-num">−12.30</td>
+              <td class="mdel-num">−3.01</td>
+              <td class="mdel-num">−0.03</td>
+              <td class="mdel-num">−0.08</td>
+              <td class="mdel-num">−0.25</td>
+              <td class="mdel-num">−3.00</td>
+            </tr>
+            <tr>
+              <th scope="row">48 kHz Flat</th>
+              <td class="mdel-num">−0.12</td>
+              <td class="mdel-num">0.00</td>
+              <td class="mdel-num">0.00</td>
+              <td class="mdel-num">−0.15</td>
+              <td class="mdel-num mdel-delta-neutral">N/A</td>
+              <td class="mdel-num mdel-delta-neutral">N/A</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mdel-section" id="specs" aria-labelledby="specs-title">
+      <div class="mdel-section-head">
+        <p class="mdel-eyebrow">04 / Technical Specifications</p>
+        <h2 class="mdel-heading" id="specs-title">Comparative hardware specifications</h2>
+        <p class="mdel-subtitle">All figures measured on production rev 2.4 assemblies in Montreal. Runtime figures match Section 02.</p>
+      </div>
+
+      <div class="mdel-table-wrap" tabindex="0" role="region" aria-labelledby="specs-title">
+        <table class="mdel-table kestrel-spec-table">
+          <caption>Lineup specifications across K-02, P-04, and M-01</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Architecture &amp; I/O</th>
+              <th scope="col" class="mdel-num">Noise floor (dBu)</th>
+              <th scope="col" class="mdel-num">Passband (±0.25 dB)</th>
+              <th scope="col" class="mdel-num">Runtime (h)</th>
+              <th scope="col" class="mdel-num">Mass (g)</th>
+              <th scope="col" class="mdel-num">Price (CAD)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">K-02 Field Recorder</th>
+              <td>2× XLR/TRS combo, 32-bit float / 192 kHz, dual SDXC</td>
+              <td class="mdel-num">−129</td>
+              <td class="mdel-num">20 Hz–40 kHz</td>
+              <td class="mdel-num">14.5</td>
+              <td class="mdel-num">295</td>
+              <td class="mdel-num">780</td>
+            </tr>
+            <tr>
+              <th scope="row">P-04 Phantom Preamp</th>
+              <td>2× XLR in, 2× TRS bal. out, +12 to +66 dB stepped</td>
+              <td class="mdel-num">−130</td>
+              <td class="mdel-num">10 Hz–65 kHz</td>
+              <td class="mdel-num">18.0</td>
+              <td class="mdel-num">240</td>
+              <td class="mdel-num">420</td>
+            </tr>
+            <tr>
+              <th scope="row">M-01 Monitor Utility</th>
+              <td>2× TRS bal. in/thru, 2× 6.35 mm phones, 1 kHz osc.</td>
+              <td class="mdel-num">−108</td>
+              <td class="mdel-num">10 Hz–80 kHz</td>
+              <td class="mdel-num">22.5</td>
+              <td class="mdel-num">215</td>
+              <td class="mdel-num">360</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="kestrel-subblock">
+        <dl class="mdel-specs">
+          <div class="mdel-spec-row">
+            <dt>K-02 enclosure</dt>
+            <dd>CNC-milled 6061-T6 aluminum, Type II matte clear or black anodize, <code>118 × 76 × 29 mm</code></dd>
+          </div>
+          <div class="mdel-spec-row">
+            <dt>Conversion &amp; clock</dt>
+            <dd>Dual-stage 32-bit float ADC (138 dB combined dynamic range), <code>±0.2 ppm</code> TCXO with 3.5 mm LTC jam-sync</dd>
+          </div>
+          <div class="mdel-spec-row">
+            <dt>Power &amp; charging</dt>
+            <dd>2× 18650 Li-ion (tool-free thumbscrew bay), USB-C PD 5 V / 9 V pass-through charging, isolated +48 V rail</dd>
+          </div>
+          <div class="mdel-spec-row">
+            <dt>Repairability</dt>
+            <dd>Torx T8 fasteners, modular I/O daughterboard, full printed schematic sheet shipped in every box</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="mdel-section" id="firmware" aria-labelledby="firmware-title">
+      <div class="mdel-section-head mdel-section-split">
+        <div>
+          <p class="mdel-eyebrow">05 / Firmware &amp; Changelog</p>
+          <h2 class="mdel-heading" id="firmware-title">Signed USB-DFU updates via CLI</h2>
+          <p class="mdel-subtitle">K-02 stores two independent firmware banks. Every release is Ed25519-signed and verified on readback before switching active banks.</p>
+        </div>
+        <span class="mdel-badge">kestrel-ctl · v2.4.1</span>
+      </div>
+
+      <div class="mdel-terminal">
+        <div class="mdel-terminal-head">
+          <span>shell — kestrel-ctl usb-dfu update</span>
+          <span>v2.4.1 · SHA-256 verified</span>
+        </div>
+        <pre tabindex="0" role="region" aria-label="Firmware update CLI session"><code><span class="mdel-prompt">$ </span>kestrel-ctl probe
+Found K-02 Field Recorder (S/N K02-0419, bootloader r3, fw v2.4.0)
+
+<span class="mdel-prompt">$ </span>kestrel-ctl flash --verify k02-fw-2.4.1.bin
+Checking Ed25519 signature ... OK (key id 0x9F4A)
+SHA-256: 7b3c9e10f8a24c71d803e12f96b0aa4c...d41e09b2 (verified)
+Erasing bank B (512 KiB) ..... done (1.4 s)
+Writing firmware image ....... 100% (4.8 s)
+Verifying flash readback ..... OK
+Switching active bank B -&gt; rebooting into v2.4.1
+
+<span class="mdel-prompt">$ </span>kestrel-ctl status
+K-02 v2.4.1 · TCXO offset: +0.18 ppm · Cells: 8.24 V (96%) · SD-A/B ready</code></pre>
+      </div>
+
+      <div class="kestrel-subblock">
+        <dl class="mdel-specs">
+          <div class="mdel-spec-row">
+            <dt>v2.4.1 · 2026-11-18</dt>
+            <dd>Resolved rare SDXC slot-B rollover drop on 64 KiB cluster exFAT cards; lowered idle display rail ripple by 1.8 mV.</dd>
+          </div>
+          <div class="mdel-spec-row">
+            <dt>v2.4.0 · 2026-09-04</dt>
+            <dd>Added 192 kHz dual-ADC 32-bit float merge, TRS aux LTC jam-sync output, and class-compliant USB-C audio interface mode.</dd>
+          </div>
+          <div class="mdel-spec-row">
+            <dt>v2.3.2 · 2026-06-21</dt>
+            <dd>Trimmed +48 V boost converter quiescent draw by 14 mA, adding 1.2 h runtime under dual-condenser load.</dd>
+          </div>
+          <div class="mdel-spec-row">
+            <dt>v2.3.0 · 2026-03-11</dt>
+            <dd>Shipped headless <code>kestrel-ctl</code> USB-DFU tool with dual-bank atomic rollback and Ed25519 image verification.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="mdel-section" id="inquire" aria-labelledby="inquire-title">
+      <div class="mdel-grid mdel-grid-2">
+        <div class="mdel-cell">
+          <span class="mdel-cell-index">06 / MONTREAL WORKSHOP</span>
+          <h2 class="mdel-heading" id="inquire-title">Direct bench builds &amp; studio inquiries</h2>
+          <div class="mdel-prose">
+            <p>We assemble, calibrate, and soak-test every unit in small runs at our Mile End bench. Each recorder ships with its individual audio analyzer test plot, serial-matched calibration sheet, and full electrical schematic.</p>
+            <blockquote>No subscription apps, no glued enclosures, and no undocumented proprietary cells—every part on the board can be serviced with a T8 driver and a soldering iron.</blockquote>
+            <p>Batch 04 covers 60 serialized K-02 units alongside P-04 and M-01 runs. Submit the form to reserve an allocation or request a local Montreal studio loaner.</p>
+          </div>
+          <div class="kestrel-subblock">
+            <dl class="mdel-specs">
+              <div class="mdel-spec-row">
+                <dt>Workshop</dt>
+                <dd>5445 Ave de Gaspé, Suite 312, Montreal, QC</dd>
+              </div>
+              <div class="mdel-spec-row">
+                <dt>Batch 04 ship</dt>
+                <dd>January 2027 · Worldwide courier or bench pickup</dd>
+              </div>
+              <div class="mdel-spec-row">
+                <dt>Warranty</dt>
+                <dd>5-year hardware warranty · Open service schematics</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="mdel-cell mdel-cell-surface">
+          <span class="mdel-cell-index">07 / PRE-ORDER &amp; INQUIRY</span>
+          <h3 class="mdel-heading">Reserve Batch 04</h3>
+          <form class="mdel-form" id="inquiry-form" action="mailto:bench@kestrelaudio.ca" method="post" enctype="text/plain">
+            <div class="mdel-field">
+              <label class="mdel-label" for="studio-name">Name or studio</label>
+              <input class="mdel-input" id="studio-name" name="studio_name" type="text" placeholder="Studio Saint-Laurent" autocomplete="organization" required>
+            </div>
+            <div class="mdel-field">
+              <label class="mdel-label" for="studio-email">Email address</label>
+              <input class="mdel-input mdel-input-mono" id="studio-email" name="email" type="email" placeholder="engineer@studio.ca" autocomplete="email" required>
+            </div>
+            <div class="mdel-field">
+              <label class="mdel-label" for="unit-select">Hardware unit</label>
+              <select class="mdel-select" id="unit-select" name="unit">
+                <option value="K-02 Field Recorder ($780 CAD)">K-02 Field Recorder — $780 CAD</option>
+                <option value="P-04 Phantom Preamp ($420 CAD)">P-04 Phantom Preamp — $420 CAD</option>
+                <option value="M-01 Monitor Utility ($360 CAD)">M-01 Monitor Utility — $360 CAD</option>
+                <option value="Complete Field Kit — K-02 + P-04 + M-01">Complete Field Kit — K-02 + P-04 + M-01</option>
+              </select>
+            </div>
+            <fieldset class="mdel-segmented">
+              <legend>Inquiry type</legend>
+              <div class="mdel-segmented-options">
+                <label>
+                  <input class="mdel-sr-only" type="radio" name="request_type" value="Pre-order" checked>
+                  <span>Pre-order</span>
+                </label>
+                <label>
+                  <input class="mdel-sr-only" type="radio" name="request_type" value="Demo loan">
+                  <span>Demo loan</span>
+                </label>
+                <label>
+                  <input class="mdel-sr-only" type="radio" name="request_type" value="Custom spec">
+                  <span>Custom spec</span>
+                </label>
+              </div>
+            </fieldset>
+            <div class="mdel-field">
+              <label class="mdel-label" for="studio-notes">Rigging or technical notes</label>
+              <textarea class="mdel-textarea" id="studio-notes" name="notes" placeholder="Connector options, quantity, timecode workflow, or pickup date."></textarea>
+            </div>
+            <div class="mdel-actions">
+              <button class="mdel-btn mdel-btn-primary" type="submit">Log reservation</button>
+              <button class="mdel-btn" type="reset">Clear form</button>
+            </div>
+            <div class="kestrel-form-status" id="inquiry-status" role="status" aria-live="polite" hidden></div>
+            <noscript>
+              <p class="kestrel-note">JavaScript is disabled. Submitting opens your mail client addressed to bench@kestrelaudio.ca, or email your unit choice and quantity directly.</p>
+            </noscript>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mdel-footer">
+    <div class="mdel-wrap mdel-frame mdel-footer-inner">
+      <p>Kestrel Audio — Mile End, Montreal, QC · Compact field recorders &amp; studio utility boxes.</p>
+      <div class="kestrel-footer-links">
+        <a href="mailto:bench@kestrelaudio.ca">bench@kestrelaudio.ca</a>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('inquiry-form');
+      var status = document.getElementById('inquiry-status');
+      if (!form || !status) return;
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+
+        var data = new FormData(form);
+        var name = String(data.get('studio_name') || '').trim();
+        var unit = String(data.get('unit') || '').trim();
+        var type = String(data.get('request_type') || 'Pre-order').trim();
+        var code = 'KST-B04-' + String(Math.floor(1000 + Math.random() * 9000));
+
+        status.replaceChildren();
+        var head = document.createElement('div');
+        head.className = 'mdel-status';
+        var dot = document.createElement('span');
+        dot.className = 'mdel-dot mdel-dot-ok';
+        dot.setAttribute('aria-hidden', 'true');
+        head.appendChild(dot);
+        head.appendChild(document.createTextNode('Inquiry logged — Ref ' + code));
+
+        var body = document.createElement('p');
+        body.textContent = type + ' recorded for ' + name + ' (' + unit + '). Bench follow-up within two business days from bench@kestrelaudio.ca.';
+
+        status.appendChild(head);
+        status.appendChild(body);
+        status.hidden = false;
+      });
+
+      form.addEventListener('reset', function () {
+        status.hidden = true;
+        status.replaceChildren();
+      });
+    })();
+  </script>
+</body>
+</html>
