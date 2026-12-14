@@ -4,22 +4,22 @@
 
 ## Color system
 
-All interface chrome uses a pure neutral achromatic scale—no brown, beige, green, or slate tints. Dark mode is the default on `.mdel`; opt into light mode with `data-theme="light"` (or `.mdel-light`), or follow system preference with `data-theme="auto"`.
+All interface chrome uses a pure neutral achromatic scale tuned to minimize screen halation and glare—no `#000000`/`#ffffff` polar extremes and no brown, beige, green, or slate tints. Dark mode is the default on `.mdel`; opt into light mode with `data-theme="light"` (or `.mdel-light`), or follow system preference with `data-theme="auto"`.
 
 | Role | Token | Dark (default) | Light (`data-theme="light"`) |
 | --- | --- | --- | --- |
-| Page canvas | `--mdel-bg` | `#000000` | `#ffffff` |
-| Recessed surface, plots, code, table head | `--mdel-surface` | `#0a0a0a` | `#fafafa` |
-| Subtle hover / elevated surface | `--mdel-surface-2` | `#141414` | `#f2f2f2` |
-| Primary text | `--mdel-ink` | `#f2f2f2` | `#141414` |
-| Headings & high emphasis | `--mdel-ink-strong` | `#ffffff` | `#000000` |
-| Subtitles, metadata, axes | `--mdel-muted` | `#b5b5b5` | `#4a4a4a` |
+| Page canvas | `--mdel-bg` | `#0a0a0a` | `#fcfcfc` |
+| Recessed surface, plots, code, table head | `--mdel-surface` | `#111111` | `#f5f5f5` |
+| Subtle hover / elevated surface | `--mdel-surface-2` | `#191919` | `#ebebeb` |
+| Primary text | `--mdel-ink` | `#e6e6e6` | `#171717` |
+| Headings & high emphasis | `--mdel-ink-strong` | `#f5f5f5` | `#0a0a0a` |
+| Subtitles, metadata, axes | `--mdel-muted` | `#a8a8a8` | `#525252` |
 | Structural hairline | `--mdel-rule` | `#262626` | `#e5e5e5` |
-| Plot / table / card frame | `--mdel-edge` | `#3c3c3c` | `#d4d4d4` |
-| Interactive control border | `--mdel-control-edge` | `#636363` | `#8a8a8a` |
-| Hover control border | `--mdel-control-edge-hover` | `#b5b5b5` | `#141414` |
-| Inverted primary / active fill | `--mdel-accent-bg` | `#f2f2f2` | `#141414` |
-| Inverted primary / active text | `--mdel-accent-ink` | `#000000` | `#ffffff` |
+| Plot / table / card frame | `--mdel-edge` | `#3a3a3a` | `#d1d1d1` |
+| Interactive control border | `--mdel-control-edge` | `#666666` | `#858585` |
+| Hover control border | `--mdel-control-edge-hover` | `#b5b5b5` | `#171717` |
+| Inverted primary / active fill | `--mdel-accent-bg` | `#ededed` | `#171717` |
+| Inverted primary / active text | `--mdel-accent-ink` | `#0a0a0a` | `#fcfcfc` |
 
 ### Functional semantic tokens (earned use only)
 
@@ -32,22 +32,24 @@ Never use these as page backgrounds, hero gradients, or arbitrary brand accents.
 | Warning / caution | `--mdel-amber` | `#f5a623` | `#a35c00` |
 | Error / destructive | `--mdel-red` | `#e5484d` | `#cb2431` |
 
-Primary ink clears 17:1 on the canvas in both modes; muted text clears 7:1+. Interactive control borders clear WCAG 3:1 non-text contrast against both `--mdel-bg` and `--mdel-surface`. Hairlines (`--mdel-rule`) are structural dividers, never focus indicators.
+Primary ink sits in the perceptual reading sweet spot (~15.4:1 dark / ~17.3:1 light, APCA Lc ~90+) without triggering dark-mode halation; muted text clears 7.5:1+. Interactive control borders clear WCAG 3:1 non-text contrast against both `--mdel-bg` and `--mdel-surface`. Hairlines (`--mdel-rule`) are structural dividers, never focus indicators.
 
-## Typography
+## Typography & screen-reading ergonomics
 
 No serif, script, or condensed all-caps display fonts.
 
 | Role | Class / token | Treatment |
 | --- | --- | --- |
-| Page title | `.mdel-title` | `Geist` 600, sentence case, `clamp(2rem, 4.2vw, 3rem) / 1.1`, tracking `-0.03em` |
-| Section heading | `.mdel-heading` | `Geist` 600, sentence case, `clamp(1.25rem, 2.2vw, 1.5rem) / 1.25`, tracking `-0.02em` |
-| Subheading / cell title | `.mdel-subheading` | `Geist` 550, `1.0625rem / 1.35`, tracking `-0.01em` |
+| Page title | `.mdel-title` | `Geist` 600, sentence case, `clamp(2rem, 4.2vw, 3rem) / 1.1`, tracking `-0.03em`, `text-wrap: balance` |
+| Section heading | `.mdel-heading` | `Geist` 600, sentence case, `clamp(1.25rem, 2.2vw, 1.5rem) / 1.25`, tracking `-0.02em`, `text-wrap: balance` |
+| Subheading / cell title | `.mdel-subheading` | `Geist` 550, `1.0625rem / 1.35`, tracking `-0.01em`, `text-wrap: balance` |
 | Eyebrow / section index | `.mdel-eyebrow` | `Geist Mono` 450, uppercase, `0.8125rem / 1.3`, tracking `0.055em`, muted |
-| Body & reading copy | `--mdel-sans` | `Geist` 430, `1rem / 1.65`, tracking `0.005em`; constrain long prose with `.mdel-prose` (`65ch`) |
+| Body & reading copy | `--mdel-sans` | `Geist` `430` dark / `400` light (`--mdel-body-weight`), `1rem / 1.65`, tracking `0.008em` dark / `0em` light, `font-optical-sizing: auto`, `text-wrap: pretty` |
 | Technical UI, code & data | `--mdel-mono` | `Geist Mono` 450/500 with `tabular-nums` for nav, buttons, specs, tables, badges, and values |
 
-For unsupported scripts, fall back to the clean system sans/mono stack; never fake synthetic styles or clip wrapping titles.
+- **Reading measure:** Constrain desktop reading blocks to **50–75 characters per line (~8–12 words)** using `--mdel-measure: 66ch` (`.mdel-prose`, `.mdel-subtitle`, standalone section paragraphs). Mobile naturally tightens to **30–50 characters per line**. Never let body paragraphs span a full desktop container.
+- **Dark-mode optical compensation:** Dark themes use slightly heavier body weight (`430`) and subtle positive tracking (`0.008em`) with no `-webkit-font-smoothing: antialiased` thinning so letterforms stay crisp against `#0a0a0a`.
+- **Fallback:** For unsupported scripts, fall back to the clean system sans/mono stack; never fake synthetic styles or clip wrapping titles.
 
 ## Composition & geometry
 

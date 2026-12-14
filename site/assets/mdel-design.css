@@ -14,22 +14,22 @@
   font-display: swap;
 }
 
-/* Core tokens: pure neutral monochrome (dark default) */
+/* Core tokens: pure neutral monochrome tuned to reduce screen halation (dark default) */
 .mdel {
-  --mdel-bg: #000000;
-  --mdel-surface: #0a0a0a;
-  --mdel-surface-2: #141414;
-  --mdel-ink: #f2f2f2;
-  --mdel-ink-strong: #ffffff;
-  --mdel-muted: #b5b5b5;
+  --mdel-bg: #0a0a0a;
+  --mdel-surface: #111111;
+  --mdel-surface-2: #191919;
+  --mdel-ink: #e6e6e6;
+  --mdel-ink-strong: #f5f5f5;
+  --mdel-muted: #a8a8a8;
   --mdel-rule: #262626;
-  --mdel-edge: #3c3c3c;
-  --mdel-control-edge: #636363;
+  --mdel-edge: #3a3a3a;
+  --mdel-control-edge: #666666;
   --mdel-control-edge-hover: #b5b5b5;
 
   /* Inverted monochrome chrome for primary/selected states */
-  --mdel-accent-bg: #f2f2f2;
-  --mdel-accent-ink: #000000;
+  --mdel-accent-bg: #ededed;
+  --mdel-accent-ink: #0a0a0a;
 
   /* Functional semantic colors (status, diffs, multi-series distinction only) */
   --mdel-blue: #3291ff;
@@ -40,11 +40,14 @@
   /* Data series defaults: monochrome-first + Geist blue + neutral step */
   --mdel-series-1-color: var(--mdel-ink);
   --mdel-series-2-color: var(--mdel-blue);
-  --mdel-series-3-color: #8a8a8a;
+  --mdel-series-3-color: #8f8f8f;
 
-  /* Typography */
+  /* Typography & reading ergonomics */
   --mdel-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --mdel-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  --mdel-body-weight: 430;
+  --mdel-body-tracking: 0.008em;
+  --mdel-measure: 66ch;
 
   /* Layout & geometry */
   --mdel-radius: 0px;
@@ -57,26 +60,27 @@
   color-scheme: dark;
   background: var(--mdel-bg);
   color: var(--mdel-ink);
-  font: 430 1rem/1.65 var(--mdel-sans);
-  letter-spacing: 0.005em;
+  font: var(--mdel-body-weight) 1rem/1.65 var(--mdel-sans);
+  letter-spacing: var(--mdel-body-tracking);
+  font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
 }
 
-/* Pure neutral light mode */
+/* Pure neutral light mode (softened off-white canvas to reduce glare) */
 .mdel[data-theme="light"],
 .mdel.mdel-light {
-  --mdel-bg: #ffffff;
-  --mdel-surface: #fafafa;
-  --mdel-surface-2: #f2f2f2;
-  --mdel-ink: #141414;
-  --mdel-ink-strong: #000000;
-  --mdel-muted: #4a4a4a;
+  --mdel-bg: #fcfcfc;
+  --mdel-surface: #f5f5f5;
+  --mdel-surface-2: #ebebeb;
+  --mdel-ink: #171717;
+  --mdel-ink-strong: #0a0a0a;
+  --mdel-muted: #525252;
   --mdel-rule: #e5e5e5;
-  --mdel-edge: #d4d4d4;
-  --mdel-control-edge: #8a8a8a;
-  --mdel-control-edge-hover: #141414;
-  --mdel-accent-bg: #141414;
-  --mdel-accent-ink: #ffffff;
+  --mdel-edge: #d1d1d1;
+  --mdel-control-edge: #858585;
+  --mdel-control-edge-hover: #171717;
+  --mdel-accent-bg: #171717;
+  --mdel-accent-ink: #fcfcfc;
   --mdel-blue: #0070f3;
   --mdel-green: #16794c;
   --mdel-amber: #a35c00;
@@ -84,23 +88,25 @@
   --mdel-series-1-color: var(--mdel-ink);
   --mdel-series-2-color: var(--mdel-blue);
   --mdel-series-3-color: #666666;
+  --mdel-body-weight: 400;
+  --mdel-body-tracking: 0em;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: light) {
   .mdel[data-theme="auto"] {
-    --mdel-bg: #ffffff;
-    --mdel-surface: #fafafa;
-    --mdel-surface-2: #f2f2f2;
-    --mdel-ink: #141414;
-    --mdel-ink-strong: #000000;
-    --mdel-muted: #4a4a4a;
+    --mdel-bg: #fcfcfc;
+    --mdel-surface: #f5f5f5;
+    --mdel-surface-2: #ebebeb;
+    --mdel-ink: #171717;
+    --mdel-ink-strong: #0a0a0a;
+    --mdel-muted: #525252;
     --mdel-rule: #e5e5e5;
-    --mdel-edge: #d4d4d4;
-    --mdel-control-edge: #8a8a8a;
-    --mdel-control-edge-hover: #141414;
-    --mdel-accent-bg: #141414;
-    --mdel-accent-ink: #ffffff;
+    --mdel-edge: #d1d1d1;
+    --mdel-control-edge: #858585;
+    --mdel-control-edge-hover: #171717;
+    --mdel-accent-bg: #171717;
+    --mdel-accent-ink: #fcfcfc;
     --mdel-blue: #0070f3;
     --mdel-green: #16794c;
     --mdel-amber: #a35c00;
@@ -108,6 +114,8 @@
     --mdel-series-1-color: var(--mdel-ink);
     --mdel-series-2-color: var(--mdel-blue);
     --mdel-series-3-color: #666666;
+    --mdel-body-weight: 400;
+    --mdel-body-tracking: 0em;
     color-scheme: light;
   }
 }
@@ -252,13 +260,15 @@ body.mdel { margin: 0; }
   color: var(--mdel-ink-strong);
   font: 600 clamp(2rem, 4.2vw, 3rem)/1.1 var(--mdel-sans);
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 .mdel-subtitle {
   margin: 0;
-  max-width: 62ch;
+  max-inline-size: min(var(--mdel-measure), 62ch);
   color: var(--mdel-muted);
-  font: 430 1.03125rem/1.6 var(--mdel-sans);
-  letter-spacing: 0.005em;
+  font: var(--mdel-body-weight) 1.03125rem/1.6 var(--mdel-sans);
+  letter-spacing: var(--mdel-body-tracking);
+  text-wrap: pretty;
 }
 .mdel-masthead .mdel-subtitle { margin-top: 12px; max-width: 52ch; }
 
@@ -278,31 +288,36 @@ body.mdel { margin: 0; }
   color: var(--mdel-ink-strong);
   font: 600 clamp(1.25rem, 2.2vw, 1.5rem)/1.25 var(--mdel-sans);
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 .mdel-subheading {
   margin: 0;
   color: var(--mdel-ink-strong);
   font: 550 1.0625rem/1.35 var(--mdel-sans);
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 .mdel-section-head .mdel-subtitle { margin-top: 6px; font-size: 0.96875rem; }
 .mdel-section-head time { color: var(--mdel-ink); font-family: var(--mdel-mono); font-size: 0.875rem; }
 .mdel-separator { margin-inline: 0.35em; color: var(--mdel-control-edge); }
 
-/* Prose & editorial copy */
-.mdel-prose { max-width: 65ch; }
-.mdel-prose > * + * { margin-top: 1rem; }
-.mdel-prose p { margin: 0; color: var(--mdel-ink); }
-.mdel-prose h2 { margin-top: 2rem; font: 600 1.25rem/1.3 var(--mdel-sans); letter-spacing: -0.02em; color: var(--mdel-ink-strong); }
-.mdel-prose h3 { margin-top: 1.5rem; font: 500 1rem/1.35 var(--mdel-sans); letter-spacing: -0.01em; color: var(--mdel-ink-strong); }
+/* Prose & editorial copy (50-75 ch optimal desktop reading measure) */
+.mdel-prose { max-inline-size: var(--mdel-measure); }
+.mdel-prose > * + * { margin-top: 1.15em; }
+.mdel-prose p { margin: 0; color: var(--mdel-ink); text-wrap: pretty; }
+.mdel-prose h2 { margin-top: 2.1em; font: 600 1.25rem/1.25 var(--mdel-sans); letter-spacing: -0.02em; color: var(--mdel-ink-strong); text-wrap: balance; }
+.mdel-prose h3 { margin-top: 1.6em; font: 550 1.0625rem/1.35 var(--mdel-sans); letter-spacing: -0.01em; color: var(--mdel-ink-strong); text-wrap: balance; }
 .mdel-prose ul, .mdel-prose ol { margin: 0; padding-left: 1.25rem; }
-.mdel-prose li + li { margin-top: 0.35rem; }
+.mdel-prose li + li { margin-top: 0.4rem; }
 .mdel-prose blockquote {
-  margin: 1.25rem 0;
+  margin: 1.35rem 0;
   padding: 2px 0 2px 16px;
   border-left: 2px solid var(--mdel-control-edge);
   color: var(--mdel-muted);
+  hanging-punctuation: first last;
+  text-wrap: pretty;
 }
+.mdel-section > p { max-inline-size: var(--mdel-measure); text-wrap: pretty; }
 .mdel-prose hr { border: 0; border-top: 1px solid var(--mdel-rule); margin-block: 2rem; }
 .mdel code {
   padding: 0.12em 0.38em;
@@ -336,7 +351,7 @@ body.mdel { margin: 0; }
   background: var(--mdel-bg);
 }
 .mdel-cell-surface { background: var(--mdel-surface); }
-.mdel-cell p { margin: 0; color: var(--mdel-muted); font-size: 0.9375rem; line-height: 1.62; }
+.mdel-cell p { margin: 0; color: var(--mdel-muted); font-size: 0.9375rem; line-height: 1.62; text-wrap: pretty; }
 .mdel-cell-index {
   color: var(--mdel-muted);
   font: 450 0.8125rem/1.25 var(--mdel-mono);
@@ -365,6 +380,7 @@ body.mdel { margin: 0; }
   margin: 0;
   color: var(--mdel-ink);
   font-size: 0.96875rem;
+  text-wrap: pretty;
 }
 
 /* Buttons & action rows */
