@@ -1,10 +1,10 @@
-# MD Design
+# mdel-design
 
 A portable monochrome web design skill built with local Geist fonts, 1px hairline grids, light and dark themes, and accessible HTML/SVG components.
 
 [Live demo](https://mdel2424.github.io/mdel-design/) — generated in one shot with `mdel-design` ([source](site/index.html)).
 
-![MD Design site preview](previews/site-dark.webp)
+![mdel-design site preview](previews/site-dark.webp)
 
 ## Install
 

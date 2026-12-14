@@ -1,9 +1,9 @@
 ---
 name: mdel-design
-description: Design, build, or review clean, modern, minimalist websites with sharp technical character. Use when asked for MD Design or a monochrome Geist-inspired system with tight sans typography, crisp monospace metadata, 1px hairline grids, inverted monochrome controls, reproducible technical SVG diagrams, and accessible HTML tables and SVG charts. Works for landing pages, portfolios, documentation, tools, and dashboards.
+description: Design, build, or review clean, modern, minimalist websites with sharp technical character. Use when asked for mdel-design or a monochrome Geist-inspired system with tight sans typography, crisp monospace metadata, 1px hairline grids, inverted monochrome controls, reproducible technical SVG diagrams, and accessible HTML tables and SVG charts. Works for landing pages, portfolios, documentation, tools, and dashboards.
 ---
 
-# MD Design
+# mdel-design
 
 Build useful, high-signal pages first. Rely on pure neutral monochrome, visible 1px structural rules, tight geometric sans headings, and crisp monospace metadata. Real content leads; there is no required hero banner, illustration, or dashboard. Keep the host project's stack and preserve its working interactions.
 
