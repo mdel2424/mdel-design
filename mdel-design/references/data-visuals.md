@@ -8,6 +8,7 @@ Use the [visuals specimen](../examples/visuals.html) for complete markup and [`a
 | How did it change? | Inline SVG line plot with named series and a time axis. |
 | What is the exact value? | Native HTML table; a chart is optional. |
 | How is the total composed? | Stacked bar only for additive parts of a common total. Use grouped bars when parts need direct comparison. |
+| How do components or signals connect? | Reproducible inline SVG technical diagram (`.mdel-diagram`) with orthogonal connectors and 4–8 nodes. |
 | What happens next? | Ordered steps or a simple schematic plus a readable ordered list. |
 
 ## Horizontal bars
@@ -50,6 +51,51 @@ function pathFor(points, mapX, mapY) {
   }
   return d;
 }
+```
+
+## Reproducible technical SVG diagrams
+
+Use `.mdel-diagram` for system architectures, signal chains, data pipelines, and layered stacks whenever layout and topology explain more than a paragraph or list.
+
+1. **Grid & geometry:** Snap every box, port, and wire bend to a **20-unit coordinate grid** (e.g. `viewBox="0 0 880 300"`). Keep node widths around `140–180`, heights `64–76`, and inter-node gaps `40–60`. Use a **fixed-aspect `viewBox`** (never `preserveAspectRatio="none"` on diagrams containing text).
+2. **Orthogonal routing only:** Draw connectors strictly with horizontal and vertical `M` / `H` / `V` segments and 90° corners. Avoid diagonal cross-overs and Bezier spaghetti. Place a small `.mdel-d-wire-label-bg` rect behind edge labels whenever a label sits on top of a line.
+3. **Density & focal restraint:** Target **4–8 nodes** per diagram (split into two diagrams above 9 nodes). Keep the diagram pure monochrome by default (`.mdel-d-node`, `.mdel-d-wire`, `.mdel-d-wire-muted`), using `.mdel-d-node-primary` for the anchor node and `.mdel-d-node-accent` / `.mdel-d-wire-accent` on **at most 1–2 focal elements**.
+4. **Container & mobile readability:** Wrap the SVG in `<figure class="mdel-diagram">` with an optional `.mdel-diagram-head` bar, a scrollable `.mdel-diagram-stage` (`tabindex="0" role="region" aria-labelledby="..."`, optionally `.mdel-diagram-stage-grid` for a subtle 20px dot grid), and `<figcaption class="mdel-diagram-caption">`. Because `.mdel-diagram svg` sets a readable `min-width`, wide schematics scroll horizontally inside the stage on narrow phones instead of shrinking text into illegibility.
+5. **Accessibility:** Give each `<svg>` `role="img" aria-labelledby="diag-title diag-desc"` with unique `<title>` and `<desc>` IDs describing topology and flow, and define `<marker>` arrowheads with unique IDs per SVG.
+
+```html
+<figure class="mdel-diagram">
+  <div class="mdel-diagram-head">
+    <span>block schematic — pipeline flow</span>
+    <span>20px grid · orthogonal</span>
+  </div>
+  <div class="mdel-diagram-stage mdel-diagram-stage-grid" tabindex="0" role="region" aria-labelledby="pipe-title">
+    <svg viewBox="0 0 760 180" role="img" aria-labelledby="pipe-title pipe-desc">
+      <title id="pipe-title">Three-stage processing pipeline</title>
+      <desc id="pipe-desc">Source feeds Parser, which outputs to Indexer; a dashed feedback path returns validation status to Source.</desc>
+      <defs>
+        <marker id="arr-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path class="mdel-d-arrow" d="M0 1L7 4L0 7Z"/>
+        </marker>
+      </defs>
+      <rect class="mdel-d-node" x="40" y="40" width="160" height="72"/>
+      <text class="mdel-d-tag" x="54" y="60">01 / INPUT</text>
+      <text class="mdel-d-title" x="54" y="80">Source</text>
+      <text class="mdel-d-sub" x="54" y="98">stdin / file</text>
+      <path class="mdel-d-wire" d="M200 76H294" marker-end="url(#arr-ink)"/>
+      <rect class="mdel-d-node-primary" x="300" y="40" width="160" height="72"/>
+      <text class="mdel-d-tag" x="314" y="60">02 / CORE</text>
+      <text class="mdel-d-title" x="314" y="80">Parser</text>
+      <text class="mdel-d-sub" x="314" y="98">AST + schema</text>
+      <path class="mdel-d-wire" d="M460 76H554" marker-end="url(#arr-ink)"/>
+      <rect class="mdel-d-node-accent" x="560" y="40" width="160" height="72"/>
+      <text class="mdel-d-tag" x="574" y="60">03 / OUTPUT</text>
+      <text class="mdel-d-title" x="574" y="80">Indexer</text>
+      <text class="mdel-d-sub" x="574" y="98">JSON / SQLite</text>
+    </svg>
+  </div>
+  <figcaption class="mdel-diagram-caption">Orthogonal blocks snapped to a 20-unit grid with one focal accent node.</figcaption>
+</figure>
 ```
 
 ## Native data tables

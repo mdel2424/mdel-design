@@ -176,6 +176,92 @@
         </li>
       </ol>
     </section>
+
+    <section class="mdel-section" aria-labelledby="diagram-title">
+      <div class="mdel-section-head">
+        <p class="mdel-eyebrow">06 / Technical SVG Diagram</p>
+        <h2 class="mdel-heading" id="diagram-title">Telemetry ingestion architecture</h2>
+        <p class="mdel-subtitle">Reproducible orthogonal block diagram snapped to a 20-unit grid with one focal accent node.</p>
+      </div>
+      <figure class="mdel-diagram">
+        <div class="mdel-diagram-head">
+          <span>schematic — ingestion pipeline</span>
+          <span>20px grid · orthogonal</span>
+        </div>
+        <div class="mdel-diagram-stage mdel-diagram-stage-grid" tabindex="0" role="region" aria-labelledby="diag-svg-title">
+          <svg viewBox="0 0 880 280" role="img" aria-labelledby="diag-svg-title diag-svg-desc">
+            <title id="diag-svg-title">Telemetry ingestion architecture</title>
+            <desc id="diag-svg-desc">Edge Sensors send batched frames to the Gateway inside the Core Runtime boundary, which routes validated packets to the Time-Series Store and streams alerts to the Monitor. A dashed backpressure loop returns rate limits from Gateway to Edge Sensors.</desc>
+            <defs>
+              <marker id="vis-arr-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path class="mdel-d-arrow" d="M0 1L7 4L0 7Z"/>
+              </marker>
+              <marker id="vis-arr-muted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path class="mdel-d-arrow-muted" d="M0 1L7 4L0 7Z"/>
+              </marker>
+              <marker id="vis-arr-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path class="mdel-d-arrow-accent" d="M0 1L7 4L0 7Z"/>
+              </marker>
+            </defs>
+
+            <!-- Group boundary -->
+            <rect class="mdel-d-group" x="260" y="20" width="360" height="200"/>
+            <text class="mdel-d-group-label" x="276" y="40">CORE RUNTIME</text>
+
+            <!-- Node 01: Edge Sensors -->
+            <rect class="mdel-d-node" x="40" y="80" width="160" height="76"/>
+            <text class="mdel-d-tag" x="54" y="100">01 / INGRESS</text>
+            <text class="mdel-d-title" x="54" y="122">Edge Sensors</text>
+            <text class="mdel-d-sub" x="54" y="142">10 Hz · CBOR</text>
+
+            <!-- Wire 01 -> 02 -->
+            <rect class="mdel-d-port" x="198" y="116" width="4" height="4"/>
+            <path class="mdel-d-wire" d="M200 118H292" marker-end="url(#vis-arr-ink)"/>
+            <rect class="mdel-d-wire-label-bg" x="218" y="96" width="54" height="16"/>
+            <text class="mdel-d-wire-label" x="222" y="108">gRPC</text>
+
+            <!-- Node 02: Gateway (Primary) -->
+            <rect class="mdel-d-node-primary" x="300" y="80" width="140" height="76"/>
+            <text class="mdel-d-tag" x="314" y="100">02 / ROUTER</text>
+            <text class="mdel-d-title" x="314" y="122">Gateway</text>
+            <text class="mdel-d-sub" x="314" y="142">auth · schema</text>
+
+            <!-- Wire 02 -> 03 -->
+            <rect class="mdel-d-port" x="438" y="116" width="4" height="4"/>
+            <path class="mdel-d-wire" d="M440 118H472" marker-end="url(#vis-arr-ink)"/>
+
+            <!-- Node 03: Ring Buffer (Focal Accent) -->
+            <rect class="mdel-d-node-accent" x="480" y="80" width="120" height="76"/>
+            <text class="mdel-d-tag" x="494" y="100">03 / QUEUE</text>
+            <text class="mdel-d-title" x="494" y="122">Buffer</text>
+            <text class="mdel-d-sub" x="494" y="142">64 MB WAL</text>
+
+            <!-- Split wires 03 -> 04 (top) & 05 (bottom) -->
+            <rect class="mdel-d-port" x="598" y="116" width="4" height="4"/>
+            <path class="mdel-d-wire" d="M600 118H640V78H672" marker-end="url(#vis-arr-ink)"/>
+            <path class="mdel-d-wire-accent" d="M640 118V178H672" marker-end="url(#vis-arr-accent)"/>
+
+            <!-- Node 04: Time-Series Store -->
+            <rect class="mdel-d-node" x="680" y="40" width="160" height="76"/>
+            <text class="mdel-d-tag" x="694" y="60">04 / STORAGE</text>
+            <text class="mdel-d-title" x="694" y="82">Column Store</text>
+            <text class="mdel-d-sub" x="694" y="102">Parquet · 90d</text>
+
+            <!-- Node 05: Live Monitor -->
+            <rect class="mdel-d-node-surface" x="680" y="140" width="160" height="76"/>
+            <text class="mdel-d-tag" x="694" y="160">05 / ALERTS</text>
+            <text class="mdel-d-title" x="694" y="182">Monitor</text>
+            <text class="mdel-d-sub" x="694" y="202">p99 &lt; 250 ms</text>
+
+            <!-- Dashed backpressure return wire 02 -> 01 -->
+            <path class="mdel-d-wire-muted" d="M370 156V248H120V164" marker-end="url(#vis-arr-muted)"/>
+            <rect class="mdel-d-wire-label-bg" x="174" y="238" width="144" height="18"/>
+            <text class="mdel-d-wire-label" x="180" y="251">backpressure / ack</text>
+          </svg>
+        </div>
+        <figcaption class="mdel-diagram-caption">All nodes and bends align to a 20px grid. Solid ink wires carry primary payload; dashed wires mark control feedback; blue highlights the active streaming alert branch.</figcaption>
+      </figure>
+    </section>
   </main>
 
   <footer class="mdel-footer">

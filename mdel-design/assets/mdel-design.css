@@ -818,6 +818,137 @@ body.mdel { margin: 0; }
 .mdel-delta-danger { color: var(--mdel-red); }
 .mdel-delta-neutral { color: var(--mdel-muted); }
 
+/* Technical SVG diagrams (reproducible orthogonal block, signal-flow & layer schematics) */
+.mdel-diagram {
+  margin: 0;
+  border: 1px solid var(--mdel-edge);
+  border-radius: var(--mdel-radius);
+  background: var(--mdel-surface);
+  overflow: hidden;
+}
+.mdel-diagram-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--mdel-rule);
+  color: var(--mdel-muted);
+  font: 450 0.8125rem/1.25 var(--mdel-mono);
+  letter-spacing: 0.035em;
+}
+.mdel-diagram-stage {
+  overflow-x: auto;
+  padding: 20px 18px;
+  background-color: var(--mdel-surface);
+}
+.mdel-diagram-stage-grid {
+  background-image: radial-gradient(circle, var(--mdel-rule) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.mdel-diagram-stage:focus-visible {
+  outline: 2px solid var(--mdel-ink);
+  outline-offset: -2px;
+}
+.mdel-diagram svg {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+}
+.mdel-diagram-compact svg {
+  min-width: 480px;
+}
+.mdel-diagram-caption {
+  padding: 10px 14px;
+  border-top: 1px solid var(--mdel-rule);
+  color: var(--mdel-muted);
+  font: 430 0.84375rem/1.5 var(--mdel-sans);
+  text-wrap: pretty;
+}
+.mdel-d-group {
+  fill: none;
+  stroke: var(--mdel-edge);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+.mdel-d-group-label {
+  fill: var(--mdel-muted);
+  font: 500 10.5px/1 var(--mdel-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.mdel-d-node {
+  fill: var(--mdel-bg);
+  stroke: var(--mdel-control-edge);
+  stroke-width: 1.25;
+}
+.mdel-d-node-surface {
+  fill: var(--mdel-surface-2);
+  stroke: var(--mdel-edge);
+  stroke-width: 1;
+}
+.mdel-d-node-primary {
+  fill: var(--mdel-bg);
+  stroke: var(--mdel-ink-strong);
+  stroke-width: 1.75;
+}
+.mdel-d-node-accent {
+  fill: var(--mdel-bg);
+  stroke: var(--mdel-blue);
+  stroke-width: 1.5;
+}
+.mdel-d-title {
+  fill: var(--mdel-ink-strong);
+  font: 600 13px/1.2 var(--mdel-sans);
+}
+.mdel-d-sub {
+  fill: var(--mdel-muted);
+  font: 450 11px/1.2 var(--mdel-mono);
+}
+.mdel-d-tag {
+  fill: var(--mdel-muted);
+  font: 500 9.5px/1 var(--mdel-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.mdel-d-wire {
+  fill: none;
+  stroke: var(--mdel-ink);
+  stroke-width: 1.4;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+.mdel-d-wire-muted {
+  fill: none;
+  stroke: var(--mdel-control-edge);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 3;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+.mdel-d-wire-accent {
+  fill: none;
+  stroke: var(--mdel-blue);
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+.mdel-d-wire-label {
+  fill: var(--mdel-muted);
+  font: 450 10.5px/1 var(--mdel-mono);
+}
+.mdel-d-wire-label-bg {
+  fill: var(--mdel-surface);
+}
+.mdel-d-port { fill: var(--mdel-ink); }
+.mdel-d-port-muted { fill: var(--mdel-control-edge); }
+.mdel-d-port-accent { fill: var(--mdel-blue); }
+.mdel-d-arrow { fill: var(--mdel-ink); }
+.mdel-d-arrow-muted { fill: var(--mdel-control-edge); }
+.mdel-d-arrow-accent { fill: var(--mdel-blue); }
+
 /* Supporting visuals: icons, route schematic & steps */
 .mdel-icon {
   display: inline-block;
@@ -956,11 +1087,40 @@ body.mdel { margin: 0; }
   }
   .mdel-plot,
   .mdel-route,
-  .mdel-terminal {
+  .mdel-terminal,
+  .mdel-diagram {
     forced-color-adjust: none;
     background: Canvas;
     border-color: CanvasText;
   }
+  .mdel-diagram-stage,
+  .mdel-diagram-stage-grid {
+    background: Canvas;
+    background-image: none;
+  }
+  .mdel-d-node,
+  .mdel-d-node-surface,
+  .mdel-d-node-primary,
+  .mdel-d-node-accent {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+  .mdel-d-group { stroke: GrayText; }
+  .mdel-d-wire,
+  .mdel-d-wire-muted,
+  .mdel-d-wire-accent { stroke: CanvasText; }
+  .mdel-d-port,
+  .mdel-d-port-muted,
+  .mdel-d-port-accent,
+  .mdel-d-arrow,
+  .mdel-d-arrow-muted,
+  .mdel-d-arrow-accent,
+  .mdel-d-title,
+  .mdel-d-sub,
+  .mdel-d-tag,
+  .mdel-d-wire-label,
+  .mdel-d-group-label { fill: CanvasText; }
+  .mdel-d-wire-label-bg { fill: Canvas; }
   .mdel-gridlines,
   .mdel-gridlines .mdel-midline,
   .mdel-midline,

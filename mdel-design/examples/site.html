@@ -66,6 +66,60 @@
           <p>Flat matte surfaces and sharp square edges. Sections, spec tables, and cells share one structural rhythm with zero drop shadows or grain.</p>
         </li>
       </ul>
+
+      <figure class="mdel-diagram" style="margin-top: 24px;">
+        <div class="mdel-diagram-head">
+          <span>schematic — skill composition</span>
+          <span>zero cdn · orthogonal</span>
+        </div>
+        <div class="mdel-diagram-stage mdel-diagram-stage-grid" tabindex="0" role="region" aria-labelledby="site-arch-title">
+          <svg viewBox="0 0 880 180" role="img" aria-labelledby="site-arch-title site-arch-desc">
+            <title id="site-arch-title">MD Design layered architecture</title>
+            <desc id="site-arch-desc">Local Geist fonts and pure monochrome tokens feed into structural primitives and data visuals, outputting standalone dark or light static pages with zero runtime dependencies.</desc>
+            <defs>
+              <marker id="site-arr-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path class="mdel-d-arrow" d="M0 1L7 4L0 7Z"/>
+              </marker>
+              <marker id="site-arr-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path class="mdel-d-arrow-accent" d="M0 1L7 4L0 7Z"/>
+              </marker>
+            </defs>
+
+            <rect class="mdel-d-node" x="40" y="40" width="160" height="80"/>
+            <text class="mdel-d-tag" x="54" y="60">01 / TOKENS</text>
+            <text class="mdel-d-title" x="54" y="84">Monochrome</text>
+            <text class="mdel-d-sub" x="54" y="104">#0a0a0a · #fcfcfc</text>
+
+            <rect class="mdel-d-port" x="198" y="78" width="4" height="4"/>
+            <path class="mdel-d-wire" d="M200 80H252" marker-end="url(#site-arr-ink)"/>
+
+            <rect class="mdel-d-node-primary" x="260" y="40" width="160" height="80"/>
+            <text class="mdel-d-tag" x="274" y="60">02 / LAYOUT</text>
+            <text class="mdel-d-title" x="274" y="84">1px Grid</text>
+            <text class="mdel-d-sub" x="274" y="104">Geist · 66ch</text>
+
+            <rect class="mdel-d-port" x="418" y="78" width="4" height="4"/>
+            <path class="mdel-d-wire" d="M420 80H472" marker-end="url(#site-arr-ink)"/>
+
+            <rect class="mdel-d-node-accent" x="480" y="40" width="160" height="80"/>
+            <text class="mdel-d-tag" x="494" y="60">03 / VISUALS</text>
+            <text class="mdel-d-title" x="494" y="84">SVG + Tables</text>
+            <text class="mdel-d-sub" x="494" y="104">plots · diagrams</text>
+
+            <rect class="mdel-d-port-accent" x="638" y="78" width="4" height="4"/>
+            <path class="mdel-d-wire-accent" d="M640 80H692" marker-end="url(#site-arr-accent)"/>
+
+            <rect class="mdel-d-node-surface" x="700" y="40" width="140" height="80"/>
+            <text class="mdel-d-tag" x="714" y="60">04 / BUILD</text>
+            <text class="mdel-d-title" x="714" y="84">Static HTML</text>
+            <text class="mdel-d-sub" x="714" y="104">0 KB JS req.</text>
+
+            <path class="mdel-d-wire-muted" d="M120 120V152H560V128" marker-end="url(#site-arr-ink)"/>
+            <rect class="mdel-d-wire-label-bg" x="276" y="142" width="136" height="18"/>
+            <text class="mdel-d-wire-label" x="284" y="155">shared CSS tokens</text>
+          </svg>
+        </div>
+      </figure>
     </section>
 
     <section class="mdel-section" id="install" aria-labelledby="install-title">

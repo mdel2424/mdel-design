@@ -137,6 +137,7 @@
       <nav aria-label="Primary">
         <ul class="mdel-nav-links">
           <li><a href="#lineup">Lineup</a></li>
+          <li><a href="#signal">Signal</a></li>
           <li><a href="#runtime">Runtime</a></li>
           <li><a href="#response">Response</a></li>
           <li><a href="#specs">Specs</a></li>
@@ -230,10 +231,120 @@
       </div>
     </section>
 
+    <section class="mdel-section" id="signal" aria-labelledby="signal-title">
+      <div class="mdel-section-head mdel-section-split">
+        <div>
+          <p class="mdel-eyebrow">02 / Signal Path Schematic</p>
+          <h2 class="mdel-heading" id="signal-title">K-02 analog front-end &amp; dual-ADC topology</h2>
+          <p class="mdel-subtitle">Isolated analog gain stages feed a dual-range 32-bit float converter locked to a 0.2 ppm TCXO clock, writing redundant streams to dual SDXC slots and USB-C.</p>
+        </div>
+        <span class="mdel-badge">Block schematic · Rev 2.4</span>
+      </div>
+
+      <figure class="mdel-diagram">
+        <div class="mdel-diagram-head">
+          <span>k-02 signal chain — 2 ch balanced</span>
+          <span>138 dB dynamic range · 192 kHz</span>
+        </div>
+        <div class="mdel-diagram-stage mdel-diagram-stage-grid" tabindex="0" role="region" aria-labelledby="k02-diag-title">
+          <svg viewBox="0 0 880 300" role="img" aria-labelledby="k02-diag-title k02-diag-desc">
+            <title id="k02-diag-title">K-02 Field Recorder signal path block diagram</title>
+            <desc id="k02-diag-desc">Two balanced XLR/TRS inputs enter the discrete Class-A preamp with switchable +48V phantom and 80 Hz high-pass filter, then pass into the dual-stage 32-bit float ADC locked to a 0.2 ppm TCXO clock. The merged digital stream routes to both dual redundant SDXC slots and a class-compliant USB-C audio and DFU interface, all powered by an isolated 2x 18650 rail.</desc>
+            <defs>
+              <marker id="k02-arr-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path class="mdel-d-arrow" d="M0 1L7 4L0 7Z"/>
+              </marker>
+              <marker id="k02-arr-muted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path class="mdel-d-arrow-muted" d="M0 1L7 4L0 7Z"/>
+              </marker>
+              <marker id="k02-arr-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path class="mdel-d-arrow-accent" d="M0 1L7 4L0 7Z"/>
+              </marker>
+            </defs>
+
+            <!-- Containment boundaries -->
+            <rect class="mdel-d-group" x="20" y="20" width="380" height="160"/>
+            <text class="mdel-d-group-label" x="34" y="40">ANALOG FRONT-END</text>
+
+            <rect class="mdel-d-group" x="420" y="20" width="440" height="260"/>
+            <text class="mdel-d-group-label" x="434" y="40">DIGITAL CORE &amp; I/O</text>
+
+            <!-- 01: XLR/TRS Inputs -->
+            <rect class="mdel-d-node" x="40" y="64" width="140" height="76"/>
+            <text class="mdel-d-tag" x="54" y="84">01 / INPUT</text>
+            <text class="mdel-d-title" x="54" y="106">2× XLR / TRS</text>
+            <text class="mdel-d-sub" x="54" y="126">+48 V · bal.</text>
+
+            <!-- Wire 01 -> 02 -->
+            <rect class="mdel-d-port" x="178" y="100" width="4" height="4"/>
+            <path class="mdel-d-wire" d="M180 102H232" marker-end="url(#k02-arr-ink)"/>
+
+            <!-- 02: Class-A Preamp (Primary) -->
+            <rect class="mdel-d-node-primary" x="240" y="64" width="140" height="76"/>
+            <text class="mdel-d-tag" x="254" y="84">02 / GAIN</text>
+            <text class="mdel-d-title" x="254" y="106">Class-A Pre</text>
+            <text class="mdel-d-sub" x="254" y="126">−129 dBu · HPF</text>
+
+            <!-- Wire 02 -> 03 -->
+            <rect class="mdel-d-port" x="378" y="100" width="4" height="4"/>
+            <path class="mdel-d-wire" d="M380 102H432" marker-end="url(#k02-arr-ink)"/>
+
+            <!-- 03: Dual-Stage ADC (Focal Accent) -->
+            <rect class="mdel-d-node-accent" x="440" y="64" width="160" height="76"/>
+            <text class="mdel-d-tag" x="454" y="84">03 / CONVERT</text>
+            <text class="mdel-d-title" x="454" y="106">Dual 32-bit ADC</text>
+            <text class="mdel-d-sub" x="454" y="126">138 dB · float</text>
+
+            <!-- Split wires 03 -> 04 (SDXC) & 05 (USB-C) -->
+            <rect class="mdel-d-port-accent" x="598" y="100" width="4" height="4"/>
+            <path class="mdel-d-wire-accent" d="M600 102H640V92H672" marker-end="url(#k02-arr-accent)"/>
+            <path class="mdel-d-wire" d="M640 102V198H672" marker-end="url(#k02-arr-ink)"/>
+
+            <!-- 04: Dual SDXC Slots -->
+            <rect class="mdel-d-node" x="680" y="54" width="160" height="76"/>
+            <text class="mdel-d-tag" x="694" y="74">04 / STORAGE</text>
+            <text class="mdel-d-title" x="694" y="96">Dual SDXC</text>
+            <text class="mdel-d-sub" x="694" y="116">mirror · exFAT</text>
+
+            <!-- 05: USB-C Audio & DFU -->
+            <rect class="mdel-d-node-surface" x="680" y="160" width="160" height="76"/>
+            <text class="mdel-d-tag" x="694" y="180">05 / HOST</text>
+            <text class="mdel-d-title" x="694" y="202">USB-C I/O</text>
+            <text class="mdel-d-sub" x="694" y="222">audio · DFU</text>
+
+            <!-- 06: 0.2 ppm TCXO Clock -->
+            <rect class="mdel-d-node-surface" x="440" y="184" width="160" height="72"/>
+            <text class="mdel-d-tag" x="454" y="204">CLK / TIMECODE</text>
+            <text class="mdel-d-title" x="454" y="224">0.2 ppm TCXO</text>
+            <text class="mdel-d-sub" x="454" y="242">3.5 mm LTC</text>
+
+            <!-- Clock wire 06 -> 03 -->
+            <path class="mdel-d-wire-muted" d="M520 184V148" marker-end="url(#k02-arr-muted)"/>
+            <rect class="mdel-d-wire-label-bg" x="526" y="156" width="58" height="16"/>
+            <text class="mdel-d-wire-label" x="530" y="168">MCLK</text>
+
+            <!-- 07: Isolated 18650 Power Rail -->
+            <rect class="mdel-d-node-surface" x="40" y="204" width="340" height="60"/>
+            <text class="mdel-d-tag" x="54" y="224">POWER ARCHITECTURE</text>
+            <text class="mdel-d-title" x="54" y="246">2× 18650 Isolated Rail · USB-C PD 5 V / 9 V</text>
+
+            <!-- Power wires -> Input (+48V) & Preamp -->
+            <path class="mdel-d-wire-muted" d="M110 204V148" marker-end="url(#k02-arr-muted)"/>
+            <rect class="mdel-d-wire-label-bg" x="116" y="162" width="46" height="16"/>
+            <text class="mdel-d-wire-label" x="120" y="174">+48 V</text>
+            <path class="mdel-d-wire-muted" d="M310 204V148" marker-end="url(#k02-arr-muted)"/>
+            <rect class="mdel-d-wire-label-bg" x="316" y="162" width="52" height="16"/>
+            <text class="mdel-d-wire-label" x="320" y="174">±12 V</text>
+          </svg>
+        </div>
+        <figcaption class="mdel-diagram-caption">Solid paths show balanced audio and merged 32-bit float streams; dashed paths indicate isolated power rails and master clock synchronization.</figcaption>
+      </figure>
+    </section>
+
     <section class="mdel-section" id="runtime" aria-labelledby="runtime-title">
       <div class="mdel-section-head mdel-section-split">
         <div>
-          <p class="mdel-eyebrow">02 / Measured Battery Runtime</p>
+          <p class="mdel-eyebrow">03 / Measured Battery Runtime</p>
           <h2 class="mdel-heading" id="runtime-title">Continuous discharge across the lineup</h2>
           <p class="mdel-subtitle">Hours of continuous operation on two matched 3500 mAh 18650 Li-ion cells at 21 °C ambient until 3.1 V/cell cutoff.</p>
         </div>
@@ -287,7 +398,7 @@
     <section class="mdel-section" id="response" aria-labelledby="response-title">
       <div class="mdel-section-head mdel-section-split">
         <div>
-          <p class="mdel-eyebrow">03 / Frequency Response</p>
+          <p class="mdel-eyebrow">04 / Frequency Response</p>
           <h2 class="mdel-heading" id="response-title">K-02 measured sweep (10 Hz – 100 kHz)</h2>
           <p class="mdel-subtitle">Relative amplitude in dB (re 1 kHz) at +30 dB preamp gain into a 150 Ω balanced source. Exact spot values are tabulated below.</p>
         </div>
@@ -384,9 +495,9 @@
 
     <section class="mdel-section" id="specs" aria-labelledby="specs-title">
       <div class="mdel-section-head">
-        <p class="mdel-eyebrow">04 / Technical Specifications</p>
+        <p class="mdel-eyebrow">05 / Technical Specifications</p>
         <h2 class="mdel-heading" id="specs-title">Comparative hardware specifications</h2>
-        <p class="mdel-subtitle">All figures measured on production rev 2.4 assemblies in Montreal. Runtime figures match Section 02.</p>
+        <p class="mdel-subtitle">All figures measured on production rev 2.4 assemblies in Montreal. Runtime figures match Section 03.</p>
       </div>
 
       <div class="mdel-table-wrap" tabindex="0" role="region" aria-labelledby="specs-title">
@@ -460,7 +571,7 @@
     <section class="mdel-section" id="firmware" aria-labelledby="firmware-title">
       <div class="mdel-section-head mdel-section-split">
         <div>
-          <p class="mdel-eyebrow">05 / Firmware &amp; Changelog</p>
+          <p class="mdel-eyebrow">06 / Firmware &amp; Changelog</p>
           <h2 class="mdel-heading" id="firmware-title">Signed USB-DFU updates via CLI</h2>
           <p class="mdel-subtitle">K-02 stores two independent firmware banks. Every release is Ed25519-signed and verified on readback before switching active banks.</p>
         </div>
@@ -512,7 +623,7 @@ K-02 v2.4.1 · TCXO offset: +0.18 ppm · Cells: 8.24 V (96%) · SD-A/B ready</co
     <section class="mdel-section" id="inquire" aria-labelledby="inquire-title">
       <div class="mdel-grid mdel-grid-2">
         <div class="mdel-cell">
-          <span class="mdel-cell-index">06 / MONTREAL WORKSHOP</span>
+          <span class="mdel-cell-index">07 / MONTREAL WORKSHOP</span>
           <h2 class="mdel-heading" id="inquire-title">Direct bench builds &amp; studio inquiries</h2>
           <div class="mdel-prose">
             <p>We assemble, calibrate, and soak-test every unit in small runs at our Mile End bench. Each recorder ships with its individual audio analyzer test plot, serial-matched calibration sheet, and full electrical schematic.</p>
@@ -538,7 +649,7 @@ K-02 v2.4.1 · TCXO offset: +0.18 ppm · Cells: 8.24 V (96%) · SD-A/B ready</co
         </div>
 
         <div class="mdel-cell mdel-cell-surface">
-          <span class="mdel-cell-index">07 / PRE-ORDER &amp; INQUIRY</span>
+          <span class="mdel-cell-index">08 / PRE-ORDER &amp; INQUIRY</span>
           <h3 class="mdel-heading">Reserve Batch 04</h3>
           <form class="mdel-form" id="inquiry-form" action="mailto:bench@kestrelaudio.ca" method="post" enctype="text/plain">
             <div class="mdel-field">

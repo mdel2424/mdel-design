@@ -1,6 +1,6 @@
 ---
 name: mdel-design
-description: Design, build, or review clean, modern, minimalist websites with sharp technical character. Use when asked for MD Design or a monochrome Geist-inspired system with tight sans typography, crisp monospace metadata, 1px hairline grids, inverted monochrome controls, and accessible HTML tables and SVG charts. Works for landing pages, portfolios, documentation, tools, and dashboards.
+description: Design, build, or review clean, modern, minimalist websites with sharp technical character. Use when asked for MD Design or a monochrome Geist-inspired system with tight sans typography, crisp monospace metadata, 1px hairline grids, inverted monochrome controls, reproducible technical SVG diagrams, and accessible HTML tables and SVG charts. Works for landing pages, portfolios, documentation, tools, and dashboards.
 ---
 
 # MD Design
@@ -18,7 +18,7 @@ Build useful, high-signal pages first. Rely on pure neutral monochrome, visible 
 ## Build the page you need
 
 - **General websites, docs, and tools:** Start with a compact `.mdel-nav` and `.mdel-masthead`, align every band to `.mdel-wrap` (add `.mdel-frame` for exposed outer rails), and compose sections with `.mdel-grid`, `.mdel-specs`, `.mdel-prose`, `.mdel-terminal`, `.mdel-btn`, and `.mdel-form`. See [`examples/site.html`](examples/site.html) for a complete runnable page specimen.
-- **Data visuals and tables:** Follow [data visuals and tables](references/data-visuals.md) for horizontal bars, inline SVG plots, native HTML tables, metric strips, and step sequences. See [`examples/visuals.html`](examples/visuals.html) for copy-ready markup. Compare amounts with zero-baseline bars, trends with lines, and exact lookups with native tables. Keep axis labels in HTML, use native controls with visible focus, and keep primary data readable without JavaScript.
+- **Data visuals, technical diagrams, and tables:** Follow [data visuals and tables](references/data-visuals.md) for horizontal bars, inline SVG plots, reproducible orthogonal SVG technical diagrams (`.mdel-diagram`), native HTML tables, metric strips, and step sequences. See [`examples/visuals.html`](examples/visuals.html) for copy-ready markup. Compare amounts with zero-baseline bars, trends with lines, architectures or signal flows with orthogonal block diagrams (4–8 nodes on a 20-unit grid, max 1–2 focal nodes), and exact lookups with native tables. Keep chart axis labels in HTML, preserve fixed aspect ratios on diagrams, use native controls with visible focus, and keep primary content readable without JavaScript.
 
 ## Finish in a browser
 
