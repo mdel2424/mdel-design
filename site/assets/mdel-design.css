@@ -284,11 +284,22 @@ body.mdel { margin: 0; }
   gap: 14px 24px;
 }
 .mdel-heading {
+  display: inline-block;
+  justify-self: start;
+  align-self: start;
+  width: fit-content;
   margin: 0;
-  color: var(--mdel-ink-strong);
-  font: 600 clamp(1.25rem, 2.2vw, 1.5rem)/1.25 var(--mdel-sans);
+  padding: 0.08em 0.28em;
+  background: var(--mdel-accent-bg);
+  color: var(--mdel-accent-ink);
+  font: 600 clamp(1.25rem, 2.2vw, 1.5rem)/1.2 var(--mdel-sans);
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+.mdel-heading::selection,
+.mdel-prose h2::selection {
+  background: var(--mdel-blue);
+  color: #ffffff;
 }
 .mdel-subheading {
   margin: 0;
@@ -297,7 +308,7 @@ body.mdel { margin: 0; }
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
-.mdel-section-head .mdel-subtitle { margin-top: 6px; font-size: 0.96875rem; }
+.mdel-section-head .mdel-subtitle { margin-top: 10px; font-size: 0.96875rem; }
 .mdel-section-head time { color: var(--mdel-ink); font-family: var(--mdel-mono); font-size: 0.875rem; }
 .mdel-separator { margin-inline: 0.35em; color: var(--mdel-control-edge); }
 
@@ -305,7 +316,16 @@ body.mdel { margin: 0; }
 .mdel-prose { max-inline-size: var(--mdel-measure); }
 .mdel-prose > * + * { margin-top: 1.15em; }
 .mdel-prose p { margin: 0; color: var(--mdel-ink); text-wrap: pretty; }
-.mdel-prose h2 { margin-top: 2.1em; font: 600 1.25rem/1.25 var(--mdel-sans); letter-spacing: -0.02em; color: var(--mdel-ink-strong); text-wrap: balance; }
+.mdel-prose h2 {
+  display: inline-block;
+  margin-top: 2.1em;
+  padding: 0.08em 0.28em;
+  background: var(--mdel-accent-bg);
+  color: var(--mdel-accent-ink);
+  font: 600 1.25rem/1.2 var(--mdel-sans);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
 .mdel-prose h3 { margin-top: 1.6em; font: 550 1.0625rem/1.35 var(--mdel-sans); letter-spacing: -0.01em; color: var(--mdel-ink-strong); text-wrap: balance; }
 .mdel-prose ul, .mdel-prose ol { margin: 0; padding-left: 1.25rem; }
 .mdel-prose li + li { margin-top: 0.4rem; }
@@ -1075,7 +1095,9 @@ body.mdel { margin: 0; }
 
 @media (forced-colors: active) {
   .mdel-segmented-options input:checked + span,
-  .mdel-btn-primary {
+  .mdel-btn-primary,
+  .mdel-heading,
+  .mdel-prose h2 {
     background: Highlight;
     color: HighlightText;
     border-color: Highlight;
