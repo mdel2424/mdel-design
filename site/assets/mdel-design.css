@@ -120,6 +120,23 @@
   }
 }
 
+/* Root color-scheme signal for browsers and dark-mode extensions */
+html:has(> body.mdel) {
+  color-scheme: dark;
+  background: #0a0a0a;
+}
+html:has(> body.mdel[data-theme="light"]),
+html:has(> body.mdel.mdel-light) {
+  color-scheme: light;
+  background: #fcfcfc;
+}
+@media (prefers-color-scheme: light) {
+  html:has(> body.mdel[data-theme="auto"]) {
+    color-scheme: light;
+    background: #fcfcfc;
+  }
+}
+
 /* Base resets scoped to .mdel */
 body.mdel { margin: 0; }
 .mdel *, .mdel *::before, .mdel *::after { box-sizing: border-box; }

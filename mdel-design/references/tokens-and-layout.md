@@ -62,7 +62,12 @@ No serif, script, or condensed all-caps display fonts.
 
 ## Minimal integration
 
+Include `<meta name="color-scheme" content="dark">` and `<meta name="darkreader-lock">` in `<head>` on dark pages so Dark Reader and browser force-dark heuristics leave the native monochrome tokens untouched.
+
 ```html
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="stylesheet" href="assets/mdel-design.css">
 <body class="mdel">
   <header class="mdel-nav">
