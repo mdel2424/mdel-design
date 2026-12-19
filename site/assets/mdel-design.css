@@ -306,7 +306,7 @@ body.mdel { margin: 0; }
   align-self: start;
   width: fit-content;
   margin: 0;
-  padding: 0.08em 0.28em;
+  padding: 0 0.06em;
   background: var(--mdel-accent-bg);
   color: var(--mdel-accent-ink);
   font: 600 clamp(1.25rem, 2.2vw, 1.5rem)/1.2 var(--mdel-sans);
@@ -336,7 +336,7 @@ body.mdel { margin: 0; }
 .mdel-prose h2 {
   display: inline-block;
   margin-top: 2.1em;
-  padding: 0.08em 0.28em;
+  padding: 0 0.06em;
   background: var(--mdel-accent-bg);
   color: var(--mdel-accent-ink);
   font: 600 1.25rem/1.2 var(--mdel-sans);

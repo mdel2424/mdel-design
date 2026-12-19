@@ -41,7 +41,7 @@ No serif, script, or condensed all-caps display fonts.
 | Role | Class / token | Treatment |
 | --- | --- | --- |
 | Page title | `.mdel-title` | `Geist` 600, sentence case, `clamp(2rem, 4.2vw, 3rem) / 1.1`, tracking `-0.03em`, `text-wrap: balance` |
-| Section heading | `.mdel-heading` | `Geist` 600, sentence case, `clamp(1.25rem, 2.2vw, 1.5rem) / 1.2`, tracking `-0.02em`, `text-wrap: balance`, tight inverted highlight box (`--mdel-accent-bg` / `--mdel-accent-ink`, `0.08em 0.28em` padding) |
+| Section heading | `.mdel-heading`, `.mdel-prose h2` | `Geist` 600, sentence case, `clamp(1.25rem, 2.2vw, 1.5rem)` (`1.25rem` in prose), `1.2` line height, tracking `-0.02em`, `text-wrap: balance`, inverted highlight (`--mdel-accent-bg` / `--mdel-accent-ink`, `0 0.06em` padding) |
 | Subheading / cell title | `.mdel-subheading` | `Geist` 550, `1.0625rem / 1.35`, tracking `-0.01em`, `text-wrap: balance` |
 | Eyebrow / section index | `.mdel-eyebrow` | `Geist Mono` 450, uppercase, `0.8125rem / 1.3`, tracking `0.055em`, muted |
 | Body & reading copy | `--mdel-sans` | `Geist` `430` dark / `400` light (`--mdel-body-weight`), `1rem / 1.65`, tracking `0.008em` dark / `0em` light, `font-optical-sizing: auto`, `text-wrap: pretty` |
